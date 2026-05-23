@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBM ECC 이천 효양고 실전 데이터룸</title>
+<style>
+:root{--navy:#0f2f4a;--blue:#005088;--bg:#eef3f8;--card:#fff;--line:#dbe3ee;--text:#111827;--muted:#64748b;--green:#16a34a;--red:#dc2626;--orange:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:22px}.wrap{max-width:1180px;margin:0 auto}.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:28px;padding:34px 38px;margin-bottom:18px;box-shadow:0 18px 36px rgba(15,47,74,.22)}.hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px}.hero p{margin:12px 0 0;color:#dbeafe;line-height:1.8;font-size:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}button,.btn{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-block}.btn.blue{background:var(--blue)}.btn.gold{background:#fff8e1;color:#92400e;border:1px solid #fde68a}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}.card h2{margin:0 0 14px;color:var(--navy);font-size:24px;letter-spacing:-.5px}.card h3{margin:18px 0 10px;color:var(--navy);font-size:18px}.notice{border-radius:20px;padding:17px;line-height:1.9;margin-bottom:15px;font-size:15px}.notice.blue{background:#eef6ff;border:1px solid #bfdbfe}.notice.gold{background:#fff7ed;border:1px solid #fed7aa}.notice.green{background:#f0fdf4;border:1px solid #bbf7d0}.notice.red{background:#fef2f2;border:1px solid #fecaca}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px;text-align:center;min-height:110px}.kpi .big{font-size:28px;font-weight:900;color:var(--navy);line-height:1.15}.kpi .small{font-size:12px;color:#475569;line-height:1.55;margin-top:7px}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th{background:var(--navy);color:#fff;padding:12px 10px;white-space:nowrap;text-align:center}td{border-bottom:1px solid var(--line);padding:12px 10px;line-height:1.7;vertical-align:top}td.center{text-align:center}.tableWrap{border:1px solid var(--line);border-radius:20px;overflow:auto;margin-top:10px}.tag{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;margin:2px}.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.gold{background:#fef3c7;color:#92400e}.tag.red{background:#fee2e2;color:#991b1b}.sectionLabel{display:inline-block;border-radius:999px;background:#eff6ff;color:#005088;font-weight:900;font-size:13px;padding:6px 12px;margin-bottom:10px}.copyBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:17px;line-height:1.9;white-space:pre-line;font-size:15px}strong{color:#0f2f4a}.small{font-size:12px;color:#64748b;line-height:1.7}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 15px}.tab{border:1px solid var(--line);background:#fff;color:#334155;border-radius:999px;padding:10px 13px;font-weight:900;cursor:pointer}.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}.panel{display:none}.panel.active{display:block}.checklist li{margin:7px 0;line-height:1.75}.pageBreak{page-break-before:always}
+@media(max-width:980px){body{padding:12px}.grid4,.grid3{grid-template-columns:1fr}.hero h1{font-size:27px}}@media print{body{background:#fff;padding:0}.hero{border-radius:0;box-shadow:none;margin-bottom:0}.toolbar,.tabs button{display:none!important}.wrap{max-width:none}.card{box-shadow:none;border:0;border-radius:0;margin-bottom:6px;page-break-inside:avoid}.pageBreak{page-break-before:always}th{background:#0f2f4a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.notice,.kpi,.tag,.copyBox{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* === v5 화면 유지 + 섹션별 인쇄 제외 + 9번 현장 수정 === */
+.sectionControl{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.sectionControl label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;color:#0f2f4a;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.sectionControl input{width:16px;height:16px;accent-color:#005088}
+.printSec.printExcluded{opacity:.42}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.inlinePrintGuide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:16px;color:#475569;font-size:13px;line-height:1.65;box-shadow:0 8px 18px rgba(15,23,42,.04)}
+.inlinePrintGuide b{color:#0f2f4a;margin-right:8px}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:260px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important}
+  .toolbar,.inlinePrintGuide,.sectionControl,.commentEditTools,.noPrint{display:none!important}
+  .wrap{max-width:none!important;margin:0!important}
+  .printSec.printExcluded{display:none!important}
+  .hero{
+    border-radius:0!important;margin:0 0 7mm 0!important;padding:13mm 12mm 12mm!important;
+    box-shadow:none!important;background:linear-gradient(135deg,#0f2f4a,#005088)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .hero:after{display:none!important}
+  .hero h1{font-size:23pt!important;letter-spacing:-.7pt!important}
+  .hero p{font-size:10.5pt!important;line-height:1.65!important;color:#eaf3ff!important;max-width:170mm!important}
+  .card{
+    box-shadow:none!important;border:1px solid #d9e4ef!important;border-radius:12px!important;
+    padding:6mm!important;margin:0 0 6mm!important;page-break-inside:avoid!important;background:#fff!important;
+  }
+  .card h2{font-size:17pt!important;margin:0 0 4mm!important;color:#0f2f4a!important;letter-spacing:-.4pt!important}
+  .sectionLabel{background:#eef6ff!important;color:#005088!important;border:1px solid #d5e8fb!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .notice{font-size:10pt!important;line-height:1.75!important;border-radius:10px!important;padding:4mm!important}
+  .grid4,.grid3{gap:3mm!important}
+  .kpi{border-radius:10px!important;min-height:auto!important;padding:4mm!important}
+  .kpi .big{font-size:18pt!important}
+  .kpi .small{font-size:8.5pt!important;line-height:1.45!important}
+  table{font-size:9.2pt!important;border-radius:10px!important}
+  th{position:static!important;background:#0f2f4a!important;color:#fff!important;padding:3mm 2.4mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  td{padding:3mm 2.4mm!important;line-height:1.55!important}
+  .tabs{display:none!important}
+  .panel{display:block!important}
+  .panel + .panel{margin-top:3mm}
+  .pageBreak{page-break-before:always!important}
+  .copyBox{font-size:10.2pt!important;line-height:1.85!important;border-radius:10px!important;background:#fffaf0!important;border:1px solid #e7d6ae!important}
+  .small{font-size:8.5pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
+
+
+/* === v7: v5 화면 유지, 제목 앞 체크박스, 9번 현장 수정, 학교 버튼 === */
+.schoolNav{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 18px}
+.schoolBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+.schoolBtn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.schoolBtn.main{background:#0f172a;color:#fff;border-color:#0f172a}
+.sectionControl{display:none!important}
+.sectionLabelWithCheck{display:inline-flex!important;align-items:center;gap:8px}
+.inlineCheck{display:inline-flex;align-items:center;margin:0;padding:0}
+.inlineCheck input{width:18px;height:18px;accent-color:#005088;margin:0}
+.printSec.printExcluded{opacity:.45}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:270px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@media print{
+  .schoolNav,.inlineCheck,.commentEditTools,.noPrint{display:none!important}
+  .printSec.printExcluded{display:none!important}
+  .sectionLabelWithCheck span{display:inline!important}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="schoolNav noPrint">
+  <a class="schoolBtn main" href="icheon_highschool_dataroom_home.html">🏠 이천 고교 데이터룸 홈</a>
+  <a class="schoolBtn active" href="hyoyang_dataroom_final.html">효양고</a>
+  <a class="schoolBtn" href="jeilgo_dataroom_final.html">제일고</a>
+  <a class="schoolBtn" href="dasan_dataroom_final.html">다산고</a>
+  <a class="schoolBtn" href="icheongo_dataroom_final.html">이천고</a>
+  <a class="schoolBtn" href="ihyeongo_dataroom_v2_final.html">이현고</a>
+</div>
+<div class="hero"><h1>YBM ECC 이천 효양고 실전 데이터룸</h1><p>효양고를 “갈 수 있느냐”에서 끝내지 않고, 입학 가능권·학교 구조·실제 영어 내신·수행평가·탐구보고서·상위권 학습 루틴까지 한 번에 설명하는 학부모 상담용 자료입니다.</p></div>
+<div class="toolbar"><button onclick="window.print()">인쇄 / PDF 저장</button><button onclick="copyText('closingComment')">마무리 코멘트 복사</button><a class="btn blue" href="tanya_admission_roadmap_stable_v13.html">메인 진로·대입 로드맵</a><a class="btn gold" href="https://park-sanggeun.github.io/admission-dashboard-260219/" target="_blank">외부 2028 등급 변환 참고</a></div>
+  <div class="inlinePrintGuide noPrint">
+    <b>사용법</b> 각 섹션 제목 위의 “프린트 포함” 체크를 해제하면 화면에서는 확인용으로 남아 있지만, 인쇄/PDF에서는 제외됩니다. 9번 마무리 코멘트는 그 자리에서 바로 수정할 수 있습니다.
+  </div>
+<section class="card printSec" id="sec1" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec1" checked></label><span>1. 효양고 한 장 요약</span></span><h2>효양고는 “상위권 선호 + 과학중점 + 서·논술형 평가” 학교입니다</h2><div class="notice blue">효양고 상담의 핵심은 단순히 “붙을 수 있는가”가 아닙니다. 효양고는 이천권에서 4년제 진학률, 과학중점 운영, 동아리·탐구활동, 서·논술형 평가가 함께 움직이는 학교이기 때문에 <strong>입학 가능성</strong>과 <strong>입학 후 상위권 유지 가능성</strong>을 반드시 분리해서 봐야 합니다.</div><div class="grid4"><div class="kpi"><div class="big">85.77%</div><div class="small">2025 4년제 진학률<br>이천시 1위·경기도 3위 자료 기준</div></div><div class="kpi"><div class="big">과학중점</div><div class="small">이공계·보건·AI·공학계열<br>탐구/세특 연계에 유리</div></div><div class="kpi"><div class="big">10학급</div><div class="small">모집 규모 약 280명<br>내신 경쟁자 수가 큼</div></div><div class="kpi"><div class="big">서·논술형</div><div class="small">AI 기반 서·논술형 평가 연구학교<br>글쓰기·영작 역량 중요</div></div></div><div class="tableWrap"><table><tr><th>강점</th><th>학부모 상담 포인트</th><th>YBM ECC 연결</th></tr><tr><td><b>진학률</b></td><td>이천권에서 상위권 학부모가 선호하는 학교로 설명 가능</td><td>“상위권 고교를 준비하는 영어관리”로 포지셔닝</td></tr><tr><td><b>과학중점</b></td><td>보건·공학·AI·생명·환경 계열 학생에게 탐구활동 기회</td><td>영어 과학기사·TED·탐구보고서 자료 활용</td></tr><tr><td><b>농특 가능성</b></td><td>부발읍 등 읍면 거주 조건 학생은 농어촌전형 검토 가능</td><td>단, 동 지역 거주 학생은 별도 확인 필요</td></tr><tr><td><b>서·논술형 평가</b></td><td>단순 암기보다 서술형·논술형·보고서 작성 역량 필요</td><td>영작·요약문·발표문·보고서 문장 훈련</td></tr></table></div></section>
+<section class="card printSec" id="sec2" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec2" checked></label><span>2. 효양고 입학 가능권</span></span><h2>중3 학부모가 가장 먼저 보는 숫자</h2><div class="grid4"><div class="kpi"><div class="big">176점</div><div class="small">효양고 커트라인 자료 기준</div></div><div class="kpi"><div class="big">188점</div><div class="small">평균내신 자료 기준</div></div><div class="kpi"><div class="big">10등권</div><div class="small">30명 학급 기준<br>상위 33% 이미지</div></div><div class="kpi"><div class="big">7등권</div><div class="small">안정 지원 상담 시<br>권장 상위권 이미지</div></div></div><div class="notice gold" style="margin-top:14px">효양고는 “커트라인만 넘으면 끝”으로 설명하면 안 됩니다. 176점은 지원 가능권을 보는 기준이고, 평균내신 188점에 가까울수록 입학 후 효양고 상위권 경쟁을 버틸 가능성이 높다고 설명하는 것이 좋습니다.</div><div class="tableWrap"><table><tr><th>구분</th><th>상담 표현</th><th>주의점</th></tr><tr><td><b>안정권</b></td><td>최근 평균내신 188점에 가까운 학생</td><td>입학 후 상위권 유지 전략까지 바로 설계</td></tr><tr><td><b>가능권</b></td><td>176점 이상이나 평균내신과 차이가 있는 학생</td><td>합격 가능성과 입학 후 등급 위험을 분리 설명</td></tr><tr><td><b>주의권</b></td><td>176점 전후 또는 담임 상담 확인이 필요한 학생</td><td>효양고·다산고·제일고 대안까지 함께 검토</td></tr></table></div></section>
+<section class="card printSec" id="sec3" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec3" checked></label><span>3. 경기도 고입 200점 구조</span></span><h2>“몇 등급?”보다 “200점 환산 몇 점?”이 중요합니다</h2><div class="tableWrap"><table><tr><th>항목</th><th>배점</th><th>상담 해석</th></tr><tr><td><b>교과활동상황</b></td><td class="center"><b>150점</b></td><td>국어·수학·영어·사회·과학 등 교과 성적의 핵심. 사실상 고입의 중심 점수입니다.</td></tr><tr><td><b>출결상황</b></td><td class="center"><b>20점</b></td><td>미인정 결석·지각·조퇴·결과가 누적되면 감점 가능. 비슷한 점수대에서 차이를 만들 수 있습니다.</td></tr><tr><td><b>봉사활동 실적</b></td><td class="center"><b>20점</b></td><td>학년도별 지침 확인 필요. 이후 학년은 변경 가능성을 반드시 안내합니다.</td></tr><tr><td><b>학교활동 실적</b></td><td class="center"><b>10점</b></td><td>수상·자치활동 등 학교생활기록부에 남는 활동 영역입니다.</td></tr><tr><td><b>합계</b></td><td class="center"><b>200점</b></td><td>효양고 커트라인 176점, 평균내신 188점은 이 200점 환산 기준으로 이해해야 합니다.</td></tr></table></div></section>
+<section class="card pageBreak printSec" id="sec4" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec4" checked></label><span>4. 효양고 시험 구조</span></span><h2>고1은 6과목으로 시작, 고2는 12과목으로 부담이 급증합니다</h2><div class="notice red">효양고의 위험 포인트는 고1 첫 시험 적응과 고2 과목 수 폭증입니다. 특히 고2 1차 시험은 12과목으로 정리되어 있어, 영어 한 과목만 잘해도 되는 구조가 아니라 <strong>전체 과목 시간관리 + 영어 내신 집중관리</strong>가 동시에 필요합니다.</div><div class="tableWrap"><table><tr><th>학년</th><th>1차 정기시험 과목 수</th><th>대표 과목</th><th>상담 포인트</th></tr><tr><td><b>1학년</b></td><td class="center">6과목</td><td>공통국어1, 통합사회1, 통합과학1, 공통수학1, 한국사1, 공통영어1</td><td>첫 중간고사가 고등 학습법 전환의 기준점</td></tr><tr><td><b>2학년</b></td><td class="center">12과목</td><td>영어Ⅰ, 문학, 대수, 물리학, 화학, 생명과학, 지구과학, 세계사 등</td><td>이천권 최고 수준의 시험 부담. 과목별 누적관리 필수</td></tr><tr><td><b>3학년</b></td><td class="center">10과목</td><td>영어독해와작문, 미적분, 확률과통계, 언어와매체, 경제 등</td><td>수시·정시·수능최저·세특 마무리가 동시에 진행</td></tr></table></div></section>
+<section class="card printSec" id="sec5" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec5" checked></label><span>5. 효양고 영어 내신 실전 분석</span></span><h2>효양고 영어는 “교과서 암기 + 수능형 독해 + 서술형 영작” 복합형입니다</h2><div class="grid3"><div class="kpi"><div class="big">28문항</div><div class="small">선택형 중심 구성 예시</div></div><div class="kpi"><div class="big">서술형 3문항</div><div class="small">배점 17점 자료 기준</div></div><div class="kpi"><div class="big">57%</div><div class="small">3월 고2 모의고사 연계 비중 예시</div></div></div><div class="notice blue" style="margin-top:14px">효양고2 영어 중간고사 분석 자료 기준, 단순 본문 암기만으로는 안정적인 고득점이 어렵습니다. 교과서 지문은 통변형으로, 모의고사 지문은 빈칸·순서·삽입·어법·요약형으로, 서술형은 관계사·분사구문·접속사·준동사 영작 구조로 준비해야 합니다.</div><div class="tableWrap"><table><tr><th>영역</th><th>효양고형 출제 포인트</th><th>YBM ECC 관리법</th></tr><tr><td><b>교과서</b></td><td>본문 암기보다 내용일치, 어휘, 빈칸, 어법, 문장 삽입, 제목 추론으로 변형 가능</td><td>한 지문을 6가지 이상 유형으로 통변형 훈련</td></tr><tr><td><b>모의고사</b></td><td>고2 3월 모의고사 등 수능형 지문 연계 가능</td><td>Q13~Q28 수능형 독해 구조 분석</td></tr><tr><td><b>서술형</b></td><td>17점 수준의 영작 구조가 등급을 가를 수 있음</td><td>관계사·분사구문·접속사·준동사 반복 영작</td></tr><tr><td><b>오답 위험</b></td><td>어법, 일치/불일치, 도표형, 새 지문형에서 변별 가능</td><td>선택지 근거 표시 + 함정 보기 분석</td></tr></table></div></section>
+<section class="card pageBreak printSec" id="sec6" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec6" checked></label><span>6. 실제 수행평가·탐구보고서 사례</span></span><h2>효양고 수행평가는 “숙제 제출”이 아니라 세특 재료입니다</h2><div class="notice green">효양고 자료에는 영어 발표·이메일 쓰기, 사회문제 연구보고서, 과학과제연구, 인공지능 수학, 고전 진로융합 프로젝트처럼 실제로 보고서·발표·포트폴리오·논술형 평가가 강하게 들어가는 과목들이 확인됩니다. 학종으로 가려면 <strong>내신 + 수행평가 + 탐구활동 + 자기평가서/세특 재료</strong>가 같이 관리되어야 합니다.</div><div class="tableWrap"><table><tr><th>학년/과목</th><th>실제 수행평가 예시</th><th>반영/구조</th><th>상담 포인트</th></tr><tr><td><b>2학년 영어권 문화</b></td><td>푸드트럭 운영계획 발표하기 / 자원봉사 지원 이메일 쓰기</td><td>지필 50% + 수행 50%</td><td>영어 발표문, 메뉴판 기획, 이메일 형식, 목적에 맞는 영작</td></tr><tr><td><b>2학년 정치와 법</b></td><td>정부 형태 제안하기, 선거 참여하기, 정치와 법 포트폴리오</td><td>지필 60% + 수행 40%, 논술형 포함</td><td>사회 쟁점 분석, 정책 제안, 논리적 글쓰기</td></tr><tr><td><b>2학년 과학과제연구</b></td><td>연구계획서, 연구과정 탐구, 연구노트</td><td>수행평가 100%</td><td>가설·변인·연구방법·참고문헌·실험기록까지 관리</td></tr><tr><td><b>3학년 사회문제</b></td><td>사회문제 연구보고서, 사회문제 포트폴리오</td><td>수행 50% 구조 예시</td><td>자료수집, 문제해결 방안, 윤리적 쟁점, 논리적 보고서</td></tr><tr><td><b>3학년 인공지능 수학</b></td><td>AI 수학원리 탐구, 텍스트 자료 분석, AI 프로젝트</td><td>수행평가 100%</td><td>수학+AI 융합, 데이터 처리, 프로젝트 발표</td></tr><tr><td><b>3학년 고전</b></td><td>고전 비평, 진로융합 프로젝트, 고전 분석, 비경쟁식 토론</td><td>수행평가 100%</td><td>국어+진로 융합, 비평문, 토론, 현대적 재해석</td></tr></table></div></section>
+<section class="card printSec" id="sec7" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec7" checked></label><span>7. 중3·고1·고2·고3별 상담 포인트</span></span><h2>학년별로 필요한 정보가 다릅니다</h2><div class="tabs"><button class="tab active" onclick="showPanel('p1',this)">중3</button><button class="tab" onclick="showPanel('p2',this)">고1</button><button class="tab" onclick="showPanel('p3',this)">고2</button><button class="tab" onclick="showPanel('p4',this)">고3</button></div><div id="p1" class="panel active"><div class="notice blue"><b>중3 핵심:</b> 효양고 입학 가능권 확인 + 중학교식 영어에서 고등식 영어로 전환. 지금 필요한 것은 “영어 단어 조금 더 외우기”가 아니라 고등 어휘, 구문독해, 문단 구조, 서술형 문장력입니다.</div><ul class="checklist"><li>중학교 내신 200점 환산점수 확인</li><li>효양고 커트라인 176점, 평균내신 188점과 비교</li><li>중3 겨울: 고등 어휘·구문·문법 TOP 구조·모의고사 입문</li><li>고1 첫 중간고사 전까지 공통영어1 지문 구조 분석 습관 만들기</li></ul></div><div id="p2" class="panel"><div class="notice gold"><b>고1 핵심:</b> 첫 중간고사와 수행평가가 고등부 자신감을 결정합니다. 공통과목 6개를 동시에 관리해야 하며, 영어는 어휘·구문·서술형까지 누적해야 합니다.</div><ul class="checklist"><li>학교 프린트, 본문, 모의고사 지문을 매주 누적 정리</li><li>영어는 선택지 근거 표시와 서술형 문장 재구성 훈련</li><li>통합사회·통합과학 수행평가 주제를 세특 재료로 남기기</li></ul></div><div id="p3" class="panel"><div class="notice red"><b>고2 핵심:</b> 12과목 내신 부담이 본격화됩니다. 영어Ⅰ은 교과서 통변형 + 수능형 독해 + 서술형 영작이 결합될 수 있어 가장 정교한 대비가 필요합니다.</div><ul class="checklist"><li>영어Ⅰ 시험 범위와 모의고사 연계 지문 DB화</li><li>서술형 17점급 영작 구조 반복</li><li>과학중점·탐구과목 수행평가 일정 관리</li></ul></div><div id="p4" class="panel"><div class="notice green"><b>고3 핵심:</b> 수시·정시·수능최저·세특 마무리가 동시에 진행됩니다. 영어독해와작문, 탐구보고서, 포트폴리오형 과목을 대입 서류와 연결해야 합니다.</div><ul class="checklist"><li>영어 1~2등급 수능최저 카드 확보</li><li>탐구보고서·포트폴리오 내용을 자기평가서로 정리</li><li>학교생활기록부 세특을 확인하고 약한 과목은 후속 활동 보완</li></ul></div></section>
+<section class="card pageBreak printSec" id="sec8" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec8" checked></label><span>8. YBM ECC 이천 포지셔닝</span></span><h2>효양고 전문 상담의 결론은 “영어를 중심으로 전체 기록을 연결하는 것”입니다</h2><div class="grid3"><div class="kpi"><div class="big">내신</div><div class="small">교과서 통변형·모의고사 연계·서술형 영작</div></div><div class="kpi"><div class="big">수행</div><div class="small">발표문·이메일·보고서·요약문 문장 훈련</div></div><div class="kpi"><div class="big">세특</div><div class="small">영어 자료 해석·비교·확장 기록 소재 확보</div></div></div><div class="tableWrap"><table><tr><th>효양고 위험 포인트</th><th>YBM ECC 대응</th><th>학부모에게 줄 메시지</th></tr><tr><td>본문 암기만으로 부족한 영어 내신</td><td>교과서 통변형 6유형 훈련</td><td>“한 지문을 여러 시험 유형으로 바꿔 훈련합니다.”</td></tr><tr><td>모의고사 연계 수능형 지문</td><td>빈칸·순서·삽입·요약·어법 구조 분석</td><td>“중학교식 암기가 아니라 수능형 독해 체력입니다.”</td></tr><tr><td>서술형·논술형 비중 확대</td><td>관계사·분사구문·접속사·준동사 영작 반복</td><td>“영작 구조가 점수를 결정할 수 있습니다.”</td></tr><tr><td>수행평가·탐구보고서 증가</td><td>영어 기사·TED·영문 자료 활용</td><td>“영어가 탐구보고서의 자료 수준을 올립니다.”</td></tr></table></div></section>
+<section class="card print-sec" id="sec9" data-print="on">
+    <span class="sectionLabel sectionLabelWithCheck"><label class="inlineCheck noPrint" title="프린트 포함/제외"><input type="checkbox" class="printToggle" data-target="sec9" checked></label><span>9. 학부모 상담용 500자 코멘트</span></span>
+    <h2>보고서 마지막에 넣을 마무리 문장</h2>
+    <div class="commentEditTools noPrint">
+      <div class="commentEditTitle">아래 문장을 직접 고치면 프린트용 코멘트에 바로 반영됩니다.</div>
+      <textarea id="closingEditor" oninput="syncClosingComment()">효양고 상담은 단순히 “우리 아이가 효양고에 갈 수 있느냐”에서 끝나면 안 됩니다. 자료 기준으로 효양고는 커트라인 176점, 평균내신 188점 수준으로 정리되며, 30명 학급 기준 상위 10등권 안팎 학생들이 목표로 하는 이천권 상위권 고등학교입니다. 하지만 효양고에 입학하는 것과 효양고에서 상위권을 유지하는 것은 완전히 다른 문제입니다. 고1은 공통국어·공통수학·공통영어·통합사회·통합과학·한국사 6과목을 동시에 관리해야 하고, 고2부터는 12과목 부담이 커지며 수행평가와 탐구보고서 비중도 높아집니다. 특히 효양고 영어는 단순 본문 암기형 시험이 아니라 교과서 통변형, 모의고사 연계, 수능형 독해, 서술형 영작이 결합된 구조로 볼 수 있습니다. 따라서 중3 겨울부터 고등 어휘, 구문독해, 문단 구조, 선택지 근거 표시, 서술형 문장력을 준비해야 합니다. YBM ECC 이천은 효양고 영어 내신뿐 아니라 발표문, 영작, 요약문, 영어 자료 기반 탐구보고서까지 연결해 학생의 내신과 수행평가, 세특 기록 소재가 함께 살아나도록 관리하겠습니다.</textarea>
+      <div class="commentButtons">
+        <button onclick="restoreClosingComment()">기본 멘트 복원</button>
+        <button onclick="copyClosingComment()">코멘트 복사</button>
+      </div>
+    </div>
+    <div class="copyBox printComment" id="closingComment">효양고 상담은 단순히 “우리 아이가 효양고에 갈 수 있느냐”에서 끝나면 안 됩니다. 자료 기준으로 효양고는 커트라인 176점, 평균내신 188점 수준으로 정리되며, 30명 학급 기준 상위 10등권 안팎 학생들이 목표로 하는 이천권 상위권 고등학교입니다. 하지만 효양고에 입학하는 것과 효양고에서 상위권을 유지하는 것은 완전히 다른 문제입니다. 고1은 공통국어·공통수학·공통영어·통합사회·통합과학·한국사 6과목을 동시에 관리해야 하고, 고2부터는 12과목 부담이 커지며 수행평가와 탐구보고서 비중도 높아집니다. 특히 효양고 영어는 단순 본문 암기형 시험이 아니라 교과서 통변형, 모의고사 연계, 수능형 독해, 서술형 영작이 결합된 구조로 볼 수 있습니다. 따라서 중3 겨울부터 고등 어휘, 구문독해, 문단 구조, 선택지 근거 표시, 서술형 문장력을 준비해야 합니다. YBM ECC 이천은 효양고 영어 내신뿐 아니라 발표문, 영작, 요약문, 영어 자료 기반 탐구보고서까지 연결해 학생의 내신과 수행평가, 세특 기록 소재가 함께 살아나도록 관리하겠습니다.</div>
+  </section>
+
+  <section class="card"><span class="sectionLabel">자료 기준</span><p class="small">본 자료는 사용자가 제공한 효양고 학교분석 자료, 2025학년도 효양고 전교과 교수학습 및 평가계획, 효양고2 영어 중간고사 분석 자료, 중등 입시설명회 자료를 바탕으로 상담용으로 재구성한 것입니다. 실제 입학 가능권, 수행평가명, 평가비율, 시험 범위는 매년 변경될 수 있으므로 최종 상담 전 학교 공지와 당해연도 평가계획을 확인해야 합니다.</p></section>
+</div>
+<script>
+function showPanel(id, btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>alert('복사되었습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));}
+
+const defaultClosingComment = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+function syncClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  const box = document.getElementById('closingComment');
+  if(editor && box) box.innerText = editor.value;
+}
+function restoreClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  if(editor){ editor.value = defaultClosingComment; syncClosingComment(); }
+}
+function copyClosingComment(){
+  const text = document.getElementById('closingEditor')?.value || '';
+  navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+function initInlinePrintToggles(){
+  document.querySelectorAll('.printToggle').forEach(chk=>{
+    chk.addEventListener('change',()=>{
+      const sec = document.getElementById(chk.dataset.target);
+      if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+    });
+  });
+  syncClosingComment();
+}
+document.addEventListener('DOMContentLoaded', initInlinePrintToggles);
+
+
+(function(){
+  const DEFAULT_CLOSING = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+  window.syncClosingComment = function(){
+    const editor = document.getElementById('closingEditor');
+    const box = document.getElementById('closingComment');
+    if(editor && box) box.innerText = editor.value;
+  };
+  window.restoreClosingComment = function(){
+    const editor = document.getElementById('closingEditor');
+    if(editor){ editor.value = DEFAULT_CLOSING; window.syncClosingComment(); }
+  };
+  window.copyClosingComment = function(){
+    const text = document.getElementById('closingEditor')?.value || '';
+    navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+  };
+  function initV7(){
+    document.querySelectorAll('.printToggle').forEach(chk=>{
+      chk.onchange = function(){
+        const sec = document.getElementById(chk.dataset.target);
+        if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+      };
+    });
+    window.syncClosingComment();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV7);
+  else initV7();
+})();
+
+</script>
+</body>
+</html>

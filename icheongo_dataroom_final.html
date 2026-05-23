@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBM ECC 이천 이천고 실전 데이터룸 v1</title>
+<style>
+:root{
+  --navy:#0f2f4a;
+  --blue:#005088;
+  --indigo:#3730a3;
+  --bg:#eef3f8;
+  --card:#fff;
+  --line:#dbe3ee;
+  --text:#111827;
+  --muted:#64748b;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#f59e0b;
+  --softBlue:#eff6ff;
+  --softGold:#fff8e1;
+  --softGreen:#f0fdf4;
+  --softRed:#fef2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#0f2f4a,#3730a3);color:#fff;border-radius:28px;padding:34px 38px;margin-bottom:18px;box-shadow:0 18px 36px rgba(15,47,74,.22)}
+.hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px}
+.hero p{margin:12px 0 0;color:#e0e7ff;line-height:1.8;font-size:16px;max-width:980px}
+.schoolNav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.schoolBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+.schoolBtn.active{background:#3730a3;color:#fff;border-color:#3730a3}
+.schoolBtn.main{background:#0f172a;color:#fff;border-color:#0f172a}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+button,.btn{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.blue{background:var(--blue)}.btn.gold{background:#fff8e1;color:#92400e;border:1px solid #fde68a}
+.inlinePrintGuide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:16px;color:#475569;font-size:13px;line-height:1.65;box-shadow:0 8px 18px rgba(15,23,42,.04)}
+.inlinePrintGuide b{color:#0f2f4a;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.card h2{margin:0 0 14px;color:var(--navy);font-size:24px;letter-spacing:-.5px}
+.card h3{margin:18px 0 10px;color:var(--navy);font-size:18px}
+.sectionLabel{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:900;font-size:13px;padding:6px 12px;margin-bottom:10px}
+.inlineCheck{display:inline-flex;align-items:center;margin:0;padding:0}
+.inlineCheck input{width:18px;height:18px;accent-color:#3730a3;margin:0}
+.printSec.printExcluded{opacity:.45}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.notice{border-radius:20px;padding:17px;line-height:1.9;margin-bottom:15px;font-size:15px}
+.notice.blue{background:#eef6ff;border:1px solid #bfdbfe}
+.notice.gold{background:#fff7ed;border:1px solid #fed7aa}
+.notice.green{background:#f0fdf4;border:1px solid #bbf7d0}
+.notice.red{background:#fef2f2;border:1px solid #fecaca}
+.notice.indigo{background:#eef2ff;border:1px solid #c7d2fe}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px;text-align:center;min-height:110px}
+.kpi .big{font-size:28px;font-weight:900;color:var(--navy);line-height:1.15}
+.kpi .small{font-size:12px;color:#475569;line-height:1.55;margin-top:7px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th{background:var(--navy);color:#fff;padding:12px 10px;white-space:nowrap;text-align:center}
+td{border-bottom:1px solid var(--line);padding:12px 10px;line-height:1.7;vertical-align:top}
+td.center{text-align:center}
+.tableWrap{border:1px solid var(--line);border-radius:20px;overflow:auto;margin-top:10px}
+.tag{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;margin:2px}
+.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.gold{background:#fef3c7;color:#92400e}.tag.red{background:#fee2e2;color:#991b1b}.tag.indigo{background:#e0e7ff;color:#3730a3}.tag.gray{background:#e5e7eb;color:#374151}
+.copyBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:17px;line-height:1.9;white-space:pre-line;font-size:15px}
+strong{color:#0f2f4a}
+.small{font-size:12px;color:#64748b;line-height:1.7}
+.pageBreak{page-break-before:always}
+.footerNote{font-size:12px;color:#64748b;line-height:1.7;margin-top:8px}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:280px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@media(max-width:980px){body{padding:12px}.grid4,.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:27px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important}
+  .toolbar,.inlinePrintGuide,.inlineCheck,.commentEditTools,.noPrint,.schoolNav{display:none!important}
+  .wrap{max-width:none!important;margin:0!important}
+  .printSec.printExcluded{display:none!important}
+  .hero{
+    border-radius:0!important;margin:0 0 7mm 0!important;padding:13mm 12mm 12mm!important;
+    box-shadow:none!important;background:linear-gradient(135deg,#0f2f4a,#3730a3)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .hero h1{font-size:23pt!important;letter-spacing:-.7pt!important}
+  .hero p{font-size:10.5pt!important;line-height:1.65!important;color:#eaf3ff!important;max-width:170mm!important}
+  .card{
+    box-shadow:none!important;border:1px solid #d9e4ef!important;border-radius:12px!important;
+    padding:6mm!important;margin:0 0 6mm!important;page-break-inside:avoid!important;background:#fff!important;
+  }
+  .card h2{font-size:17pt!important;margin:0 0 4mm!important;color:#0f2f4a!important;letter-spacing:-.4pt!important}
+  .sectionLabel{background:#eef2ff!important;color:#3730a3!important;border:1px solid #c7d2fe!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .notice{font-size:10pt!important;line-height:1.75!important;border-radius:10px!important;padding:4mm!important}
+  .grid4,.grid3{gap:3mm!important}
+  .kpi{border-radius:10px!important;min-height:auto!important;padding:4mm!important}
+  .kpi .big{font-size:18pt!important}
+  .kpi .small{font-size:8.5pt!important;line-height:1.45!important}
+  table{font-size:9.2pt!important;border-radius:10px!important}
+  th{position:static!important;background:#0f2f4a!important;color:#fff!important;padding:3mm 2.4mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  td{padding:3mm 2.4mm!important;line-height:1.55!important}
+  .pageBreak{page-break-before:always!important}
+  .copyBox{font-size:10.2pt!important;line-height:1.85!important;border-radius:10px!important;background:#fffaf0!important;border:1px solid #e7d6ae!important}
+  .small{font-size:8.5pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>YBM ECC 이천 이천고 실전 데이터룸 v1</h1>
+    <p>이천고를 <b>이천권 전통 일반고 + AI·디지털 창의융합 + 선택과목·공동교육과정 + 수능형 영어 내신</b>으로 분석한 학부모 상담용 자료입니다. “갈 수 있느냐”보다 “입학 후 상위권을 유지할 수 있느냐”를 중심으로 봅니다.</p>
+  </div>
+
+  <div class="schoolNav noPrint">
+  <a class="schoolBtn main" href="icheon_highschool_dataroom_home.html">🏠 이천 고교 데이터룸 홈</a>
+  <a class="schoolBtn" href="hyoyang_dataroom_final.html">효양고</a>
+  <a class="schoolBtn" href="jeilgo_dataroom_final.html">제일고</a>
+  <a class="schoolBtn" href="dasan_dataroom_final.html">다산고</a>
+  <a class="schoolBtn active" href="icheongo_dataroom_final.html">이천고</a>
+  <a class="schoolBtn" href="ihyeongo_dataroom_v2_final.html">이현고</a>
+</div>
+
+
+  <div class="toolbar noPrint">
+    <button onclick="window.print()">인쇄 / PDF 저장</button>
+    <button onclick="copyClosingComment()">마무리 코멘트 복사</button>
+    <a class="btn blue" href="tanya_admission_roadmap_stable_v13.html">메인 진로·대입 로드맵</a>
+  </div>
+
+  <div class="inlinePrintGuide noPrint">
+    <b>사용법</b> 각 섹션 제목 앞의 체크를 해제하면 화면에서는 확인용으로 흐리게 남고, 인쇄/PDF에서는 제외됩니다. 10번 마무리 코멘트는 그 자리에서 바로 수정할 수 있습니다.
+  </div>
+
+  <section class="card printSec" id="sec1" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec1" checked></label><span>1. 이천고 한 장 요약</span></span>
+    <h2>이천고는 “전통 일반고 + AI·디지털 융합형 진학 학교”로 봐야 합니다</h2>
+    <div class="notice indigo">
+      이천고는 남학생 중심 전통 일반고 성격이 강하면서도, 학교 자료상 <strong>하이러닝, AI 중점학교, 디지털 창의융합, 선택과목, 공동교육과정</strong>을 적극적으로 운영하는 학교입니다. 영어 내신은 쉬운 암기형이 아니라 교과서와 수능특강 라이트가 결합된 수능형 독해 구조로 접근해야 합니다.
+    </div>
+    <div class="grid4">
+      <div class="kpi"><div class="big">76.2%</div><div class="small">졸업생 진학률<br>전문대+4년제 합계</div></div>
+      <div class="kpi"><div class="big">69.4%</div><div class="small">4년제 대학 진학<br>졸업생 진로현황 기준</div></div>
+      <div class="kpi"><div class="big">284명</div><div class="small">2026 신입생<br>총 재적 807명</div></div>
+      <div class="kpi"><div class="big">AI 중점</div><div class="small">정보·인공지능수학·AI 프로젝트 로드맵</div></div>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec2" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec2" checked></label><span>2. 졸업생 진로현황</span></span>
+    <h2>이천고는 4년제 진학 비중이 높은 일반고입니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>구분</th><th>졸업자</th><th>전문대</th><th>4년제 대학</th><th>진학자 계</th><th>취업자</th><th>기타</th></tr>
+        <tr><td><b>남</b></td><td>252</td><td>17</td><td>175</td><td>192</td><td>10</td><td>50</td></tr>
+        <tr><td><b>여</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td><b>합계</b></td><td>252</td><td>17</td><td>175</td><td>192</td><td>10</td><td>50</td></tr>
+        <tr><td><b>비율</b></td><td>100%</td><td>6.7%</td><td>69.4%</td><td>76.2%</td><td>4.0%</td><td>19.8%</td></tr>
+      </table>
+    </div>
+    <div class="notice green" style="margin-top:14px">
+      학부모 상담에서는 “이천고는 진학 자체가 중요한 학교”라고 설명할 수 있습니다. 특히 4년제 대학 진학 비율이 69.4%로 높기 때문에, 고1부터 내신·선택과목·수능형 독해·탐구활동을 같이 관리해야 합니다.
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec3" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec3" checked></label><span>3. 학교 운영 핵심</span></span>
+    <h2>이천고의 강점은 AI·하이러닝·디지털 창의융합입니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학교 자료</th><th>핵심 내용</th><th>상담 해석</th></tr>
+        <tr><td><b>하이러닝 선도학교</b></td><td>AI·빅데이터 분석으로 학생별 수준과 취약점을 진단하고, AI 서·논술형 평가와 맞춤형 피드백을 활용</td><td>단순 강의식이 아니라 데이터 기반 개별 피드백이 강조되는 학교</td></tr>
+        <tr><td><b>AI 중점학교</b></td><td>1학년 정보 필수, 2학년 인공지능 수학 선택, 3학년 AI 심화 탐구와 진로 프로젝트로 이어지는 3개년 로드맵</td><td>AI·데이터·공학·정보 계열 학생에게 세특 소재가 많음</td></tr>
+        <tr><td><b>디지털 창의융합</b></td><td>IOT, AI 데이터 분석, 앱 인벤터, C·파이썬, 자율주행 모형 자동차, AR/VR, 스케치업, AI 로봇 코딩</td><td>이천고 상담은 과학·공학·AI·디지털 진로와 연결하면 강함</td></tr>
+        <tr><td><b>학교평가</b></td><td>에듀테크 활용 수업, 기초학력 보장, 미래교육 역량 강화, 진로직업교육 내실화가 주요 지표</td><td>상위권만이 아니라 학습 격차 보완과 맞춤형 학습도 강조</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec4" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec4" checked></label><span>4. 2025학년도 1학년 성취도 분석</span></span>
+    <h2>고1은 영어와 정보에서 하위권이 크게 갈릴 수 있습니다</h2>
+    <div class="notice red">
+      이천고 2025학년도 1학년 자료를 보면 공통영어1의 E 비율이 37.3%, 정보의 E 비율이 35.2%입니다. 반면 통합사회·통합과학·공통수학은 평균이 비교적 높습니다. 즉, 고1 상위권을 위해서는 영어와 정보/디지털 과목에서 흔들리지 않는 것이 중요합니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목</th><th>1학기 평균</th><th>E 비율</th><th>2학기 평균</th><th>E 비율</th><th>상담 해석</th></tr>
+        <tr><td><b>공통국어</b></td><td>74.7</td><td>9.0%</td><td>78.7</td><td>5.9%</td><td>문해력 기반은 비교적 안정적이나 상위권 변별 필요</td></tr>
+        <tr><td><b>공통수학</b></td><td>76.7</td><td>9.0%</td><td>77.2</td><td>12.5%</td><td>중위권 이상은 탄탄하지만 2학기까지 기본기 유지 필요</td></tr>
+        <tr><td><b>공통영어</b></td><td>68.7</td><td>37.3%</td><td>75.9</td><td>18.0%</td><td>고1 1학기 영어가 가장 큰 첫 위험 구간</td></tr>
+        <tr><td><b>통합사회</b></td><td>82.9</td><td>2.4%</td><td>80.7</td><td>7.5%</td><td>상위권 경쟁은 세부 문항 실수에서 갈릴 가능성</td></tr>
+        <tr><td><b>통합과학</b></td><td>79.6</td><td>7.5%</td><td>80.2</td><td>3.9%</td><td>과학중점형 학생은 탐구·세특으로 확장 가능</td></tr>
+        <tr><td><b>정보</b></td><td>68.7</td><td>35.2%</td><td>72.4</td><td>22.1%</td><td>AI 중점학교와 연결되는 핵심 과목, 격차 관리 필요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec5" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec5" checked></label><span>5. 2·3학년 주요 과목 위험도</span></span>
+    <h2>이천고는 고2부터 수학·영어·탐구 과목에서 본격적으로 갈립니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학년</th><th>과목</th><th>자료 포인트</th><th>상담 해석</th></tr>
+        <tr><td><b>2학년</b></td><td>수학Ⅰ</td><td>1학기 평균 63.6, E 43.2%</td><td>고2 수학Ⅰ은 내신 상위권 유지의 큰 분기점</td></tr>
+        <tr><td><b>2학년</b></td><td>수학Ⅱ</td><td>2학기 평균 60.1, E 44.3%</td><td>수학이 약한 학생은 고2에서 대학군이 좁아질 수 있음</td></tr>
+        <tr><td><b>2학년</b></td><td>영어Ⅱ</td><td>2학기 평균 56.6, E 54.2%</td><td>고2 영어는 수능형 독해 체력이 없으면 급격히 흔들림</td></tr>
+        <tr><td><b>2학년</b></td><td>지구과학Ⅰ</td><td>1학기 E 40.4%, 2학기 E 55.7%</td><td>과탐 선택자는 탐구 과목 관리가 필수</td></tr>
+        <tr><td><b>3학년</b></td><td>영어 독해와 작문</td><td>1학기 평균 59.0, E 51.4%</td><td>고3 영어는 내신과 수능최저 방어를 동시에 고려</td></tr>
+        <tr><td><b>3학년</b></td><td>심화영어Ⅰ</td><td>1학기 평균 95.2, A 100%</td><td>상위권 선택 과목은 성취도 관리와 세특 소재로 활용</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec6" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec6" checked></label><span>6. 실제 공통영어1 시험지 분석</span></span>
+    <h2>이천고 영어는 “고1은 실수 방지, 고2는 변형 대응”이 핵심입니다</h2>
+    <div class="notice blue">
+      제공된 이천고 1학년 1학기 공통영어1 시험은 총 28문항, 선택형 100점 구조입니다. 고1 시험 범위는 공통영어1 능률 민병찬 1·2과와 수능특강 라이트 영어 3·4·5·7강 총 20개 지문입니다. 고1은 전반적으로 평이해 보여도 정확성과 집중력이 등급을 가르는 구조입니다. 추가로 제공된 이천고 2학년 영어 시험은 2023년·2024년·2025년 3월 고2 모의고사에서 각각 학교 지정 10지문씩, 총 30지문이 범위입니다. 고2는 지문은 익숙해도 문제는 다르게 나오고, 단어는 동의어로 바뀌며, 문장은 변형되므로 단순 암기로는 대응하기 어렵습니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학년/영역</th><th>출제 포인트</th><th>YBM ECC 관리 포인트</th></tr>
+        <tr><td><b>고1 교과서</b></td><td>공통영어1 능률 민병찬 1·2과</td><td>본문 암기보다 문장 구조·빈칸·어휘·삽입형으로 재구성</td></tr>
+        <tr><td><b>고1 수능특강 라이트</b></td><td>3·4·5·7강, 총 20개 지문</td><td>라이트라는 이름과 달리 고1에게는 수능형 독해 부담이 큼</td></tr>
+        <tr><td><b>고1 등급 포인트</b></td><td>평이한 시험일수록 만점권 경쟁이 치열해짐</td><td>실수 방지, 지문 완성도, 선택지 근거 표시, 시간 관리가 핵심</td></tr>
+        <tr><td><b>고2 시험 범위</b></td><td>2023·2024·2025년 3월 고2 모의고사, 각각 학교 지정 10지문씩 총 30지문</td><td>연도별 지문을 단순 암기하지 않고 주제·요지·논리구조로 재정리</td></tr>
+        <tr><td><b>고2 변형 포인트</b></td><td>지문은 같아도 문제는 변형, 단어는 동의어 처리, 문장은 재구성</td><td>동의어 치환, 문장 변형, 빈칸·순서·삽입·요약 변형까지 대비</td></tr>
+        <tr><td><b>공통 고난도 유형</b></td><td>빈칸, 흐름, 제목, 요약문, 어법, 문장 삽입, 어휘, 함축 의미</td><td>선택지 근거 표시와 오답 제거 훈련</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec7" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec7" checked></label><span>7. 수행평가·탐구·세특 연결</span></span>
+    <h2>이천고는 AI·디지털·심리·인문 융합 소재를 세특으로 만들기 좋습니다</h2>
+    <div class="grid3">
+      <div class="kpi"><div class="big">AI</div><div class="small">정보·인공지능수학·AI 프로젝트</div></div>
+      <div class="kpi"><div class="big">디지털</div><div class="small">IoT·앱 인벤터·파이썬·AR/VR·로봇</div></div>
+      <div class="kpi"><div class="big">심리</div><div class="small">공동교육과정 인간과 심리, 진로 발표·자기성찰</div></div>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>관심 계열</th><th>탐구보고서 방향</th><th>영어 연결</th></tr>
+        <tr><td><b>AI·컴공</b></td><td>AI 편향성, 데이터 분석, 머신러닝, 지역문제 해결 프로젝트</td><td>AI ethics, algorithm bias, data literacy 영문 자료 활용</td></tr>
+        <tr><td><b>공학·과학</b></td><td>IOT, 자율주행, 아두이노 센서, 건축 모델링, 로봇 알고리즘</td><td>TED, Science News, 기술 기사 요약문 작성</td></tr>
+        <tr><td><b>심리·교육</b></td><td>학습방법, 자아존중감, 미디어 환경, 사회적 정체성</td><td>psychology article 기반 발표문·탐구보고서</td></tr>
+        <tr><td><b>인문사회</b></td><td>논리적 글쓰기, 토론, 지역사회 문제, 세계시민교육</td><td>영문 기사 비교·주장문·발표 스크립트</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec8" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec8" checked></label><span>8. 선택과목·공동교육과정 상담 포인트</span></span>
+    <h2>이천고는 과목 선택권과 공동교육과정을 잘 활용해야 합니다</h2>
+    <div class="notice gold">
+      교육과정 계획서에 따르면 선택 과목은 학생 진로에 맞게 개설·운영하며, 학생 선택 인원이 13명 이상이면 개설을 원칙으로 하고 5~12명은 교과협의회와 학교교육과정위원회 논의를 거칩니다. 희망 과목 개설이 어려운 경우 공동교육과정 등 대안도 안내합니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>항목</th><th>핵심 내용</th><th>상담 포인트</th></tr>
+        <tr><td><b>선택과목</b></td><td>진로에 맞는 과목 선택, 수강신청 후 최종 확인 이후 변경 제한</td><td>중3·고1부터 희망 계열을 넓게 잡아 과목 선택 실수 방지</td></tr>
+        <tr><td><b>공동교육과정</b></td><td>2학년 인간과 심리 등 온라인 공동교육과정 운영</td><td>심리·교육·상담·사회과학 희망 학생에게 세특 소재</td></tr>
+        <tr><td><b>수행평가</b></td><td>발표, 탐구, 자료 분석, 자기성찰, 논술형 활동</td><td>수행평가를 “점수”뿐 아니라 생기부 기록 재료로 관리</td></tr>
+        <tr><td><b>수업공개</b></td><td>모든 교사가 1년에 1회 수업공개, 학부모 참관 수업공개 운영</td><td>학부모에게 학교 수업 방향을 확인할 수 있는 통로 안내</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec9" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec9" checked></label><span>9. YBM ECC 이천 이천고 포지셔닝</span></span>
+    <h2>이천고 학생은 영어 내신 + 수능형 독해 + AI·진로형 세특을 함께 봐야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>이천고 핵심 포인트</th><th>YBM ECC 대응</th><th>학부모 메시지</th></tr>
+        <tr><td>4년제 진학 비율이 높음</td><td>내신·수능최저·모의고사형 영어를 함께 관리</td><td>“이천고는 진학형 일반고로 접근해야 합니다.”</td></tr>
+        <tr><td>공통영어1 E 비율이 높음</td><td>고1 1학기 전 어휘·구문·지문 구조 훈련</td><td>“첫 영어 시험에서 무너지지 않는 것이 중요합니다.”</td></tr>
+        <tr><td>AI·디지털 교육과정이 강함</td><td>영어 자료를 AI·정보·공학 탐구보고서로 연결</td><td>“영어는 세특 소재를 확장하는 도구가 됩니다.”</td></tr>
+        <tr><td>선택과목과 공동교육과정 중요</td><td>희망계열별 과목 선택과 탐구주제 안내</td><td>“고등학교는 과목 선택부터 대입 전략입니다.”</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec10" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec10" checked></label><span>10. 학부모 상담용 마무리 코멘트</span></span>
+    <h2>보고서 마지막에 넣을 마무리 문장</h2>
+    <div class="commentEditTools noPrint">
+      <div class="commentEditTitle">아래 문장을 직접 고치면 프린트용 코멘트에 바로 반영됩니다.</div>
+      <textarea id="closingEditor" oninput="syncClosingComment()">이천고 상담은 단순히 “우리 아이가 이천고에 갈 수 있느냐”에서 끝나면 안 됩니다. 제공된 졸업생 진로현황을 보면 이천고는 전체 졸업자 252명 중 192명이 진학하여 진학률이 76.2%이고, 그중 4년제 대학 진학 비율이 69.4%로 높은 진학형 일반고입니다. 또한 학교 교육과정 자료와 AI 중점학교 운영계획을 보면 이천고는 하이러닝, AI 코스웨어, 정보 교과, 인공지능 수학, 디지털 창의융합 프로그램을 통해 학생의 진로와 탐구활동을 연결하려는 성격이 강합니다. 다만 교과별 학업성취 자료에서는 고1 공통영어1의 E 비율이 37.3%, 정보의 E 비율이 35.2%로 나타나, 입학 후 첫 학기부터 영어와 디지털 기반 과목에서 격차가 생길 수 있습니다. 실제 이천고 1학년 공통영어1 시험은 교과서와 수능특강 라이트 지문이 함께 들어가며, 평이해 보여도 만점권 경쟁에서는 실수 하나가 등급을 가를 수 있는 구조입니다. 또한 이천고 2학년 영어는 2023·2024·2025년 3월 고2 모의고사에서 총 30지문이 범위로 들어가며, 지문 암기만으로는 해결되지 않고 동의어 치환, 문장 변형, 문제 유형 변형까지 대비해야 합니다. YBM ECC 이천은 이천고 학생을 대상으로 영어 내신을 단순 암기식으로 관리하는 데서 그치지 않고, 수능형 독해, 지문 구조, 어법, 선택지 근거 표시, 발표문, 탐구보고서, AI·디지털 진로 자료까지 연결해 학생의 내신과 세특이 함께 살아나도록 관리하겠습니다.</textarea>
+      <div class="commentButtons">
+        <button onclick="restoreClosingComment()">기본 멘트 복원</button>
+        <button onclick="copyClosingComment()">코멘트 복사</button>
+      </div>
+    </div>
+    <div class="copyBox printComment" id="closingComment"></div>
+  </section>
+
+  <section class="card">
+    <span class="sectionLabel">자료 기준</span>
+    <p class="small">
+      본 자료는 사용자가 제공한 이천고 졸업생 진로현황, 교과별 학업성취 사항, 2026학년도 교육과정 편성·운영 계획서, AI 중점학교 운영계획서, 하이러닝 선도학교 자료, 학교평가 자료, 수업공개 계획, 공동교육과정 인간과 심리 자료, 2026학년도 1학년 1학기 공통영어1 시험지 및 시험지 분석 글을 바탕으로 상담용으로 재구성한 것입니다. 실제 시험범위, 평가비율, 선택과목, 수행평가명, 학교 프로그램은 학년도에 따라 달라질 수 있으므로 최종 상담 전 학교 공지와 당해연도 자료를 다시 확인해야 합니다.
+    </p>
+  </section>
+</div>
+
+<script>
+const DEFAULT_CLOSING = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+function syncClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  const box = document.getElementById('closingComment');
+  if(editor && box) box.innerText = editor.value;
+}
+function restoreClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  if(editor){ editor.value = DEFAULT_CLOSING; syncClosingComment(); }
+}
+function copyClosingComment(){
+  const text = document.getElementById('closingEditor')?.value || '';
+  navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+function initToggles(){
+  document.querySelectorAll('.printToggle').forEach(chk=>{
+    chk.onchange = function(){
+      const sec = document.getElementById(chk.dataset.target);
+      if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+    };
+  });
+  syncClosingComment();
+}
+document.addEventListener('DOMContentLoaded', initToggles);
+</script>
+</body>
+</html>

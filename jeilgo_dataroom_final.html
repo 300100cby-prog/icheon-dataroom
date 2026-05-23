@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBM ECC 이천 제일고 실전 데이터룸</title>
+<style>
+:root{
+  --navy:#0f2f4a;
+  --blue:#005088;
+  --gold:#d4af37;
+  --bg:#eef3f8;
+  --card:#fff;
+  --line:#dbe3ee;
+  --text:#111827;
+  --muted:#64748b;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#f59e0b;
+  --softBlue:#eff6ff;
+  --softGold:#fff8e1;
+  --softGreen:#f0fdf4;
+  --softRed:#fef2f2;
+  --ink:#0b1f33;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#123554,#005088);color:#fff;border-radius:28px;padding:34px 38px;margin-bottom:18px;box-shadow:0 18px 36px rgba(15,47,74,.22)}
+.hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px}
+.hero p{margin:12px 0 0;color:#dbeafe;line-height:1.8;font-size:16px;max-width:950px}
+.schoolNav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.schoolBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+.schoolBtn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.schoolBtn.main{background:#0f172a;color:#fff;border-color:#0f172a}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+button,.btn{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.blue{background:var(--blue)}.btn.gold{background:#fff8e1;color:#92400e;border:1px solid #fde68a}
+.inlinePrintGuide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:16px;color:#475569;font-size:13px;line-height:1.65;box-shadow:0 8px 18px rgba(15,23,42,.04)}
+.inlinePrintGuide b{color:#0f2f4a;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.card h2{margin:0 0 14px;color:var(--navy);font-size:24px;letter-spacing:-.5px}
+.card h3{margin:18px 0 10px;color:var(--navy);font-size:18px}
+.sectionLabel{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#eff6ff;color:#005088;font-weight:900;font-size:13px;padding:6px 12px;margin-bottom:10px}
+.inlineCheck{display:inline-flex;align-items:center;margin:0;padding:0}
+.inlineCheck input{width:18px;height:18px;accent-color:#005088;margin:0}
+.printSec.printExcluded{opacity:.45}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.notice{border-radius:20px;padding:17px;line-height:1.9;margin-bottom:15px;font-size:15px}
+.notice.blue{background:#eef6ff;border:1px solid #bfdbfe}
+.notice.gold{background:#fff7ed;border:1px solid #fed7aa}
+.notice.green{background:#f0fdf4;border:1px solid #bbf7d0}
+.notice.red{background:#fef2f2;border:1px solid #fecaca}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px;text-align:center;min-height:110px}
+.kpi .big{font-size:28px;font-weight:900;color:var(--navy);line-height:1.15}
+.kpi .small{font-size:12px;color:#475569;line-height:1.55;margin-top:7px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th{background:var(--navy);color:#fff;padding:12px 10px;white-space:nowrap;text-align:center}
+td{border-bottom:1px solid var(--line);padding:12px 10px;line-height:1.7;vertical-align:top}
+td.center{text-align:center}
+.tableWrap{border:1px solid var(--line);border-radius:20px;overflow:auto;margin-top:10px}
+.tag{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;margin:2px}
+.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.gold{background:#fef3c7;color:#92400e}.tag.red{background:#fee2e2;color:#991b1b}.tag.gray{background:#e5e7eb;color:#374151}
+.copyBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:17px;line-height:1.9;white-space:pre-line;font-size:15px}
+strong{color:#0f2f4a}
+.small{font-size:12px;color:#64748b;line-height:1.7}
+.pageBreak{page-break-before:always}
+.footerNote{font-size:12px;color:#64748b;line-height:1.7;margin-top:8px}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:270px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@media(max-width:980px){body{padding:12px}.grid4,.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:27px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important}
+  .toolbar,.inlinePrintGuide,.inlineCheck,.commentEditTools,.noPrint,.schoolNav{display:none!important}
+  .wrap{max-width:none!important;margin:0!important}
+  .printSec.printExcluded{display:none!important}
+  .hero{
+    border-radius:0!important;margin:0 0 7mm 0!important;padding:13mm 12mm 12mm!important;
+    box-shadow:none!important;background:linear-gradient(135deg,#0f2f4a,#005088)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .hero:after{display:none!important}
+  .hero h1{font-size:23pt!important;letter-spacing:-.7pt!important}
+  .hero p{font-size:10.5pt!important;line-height:1.65!important;color:#eaf3ff!important;max-width:170mm!important}
+  .card{
+    box-shadow:none!important;border:1px solid #d9e4ef!important;border-radius:12px!important;
+    padding:6mm!important;margin:0 0 6mm!important;page-break-inside:avoid!important;background:#fff!important;
+  }
+  .card h2{font-size:17pt!important;margin:0 0 4mm!important;color:#0f2f4a!important;letter-spacing:-.4pt!important}
+  .sectionLabel{background:#eef6ff!important;color:#005088!important;border:1px solid #d5e8fb!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .notice{font-size:10pt!important;line-height:1.75!important;border-radius:10px!important;padding:4mm!important}
+  .grid4,.grid3{gap:3mm!important}
+  .kpi{border-radius:10px!important;min-height:auto!important;padding:4mm!important}
+  .kpi .big{font-size:18pt!important}
+  .kpi .small{font-size:8.5pt!important;line-height:1.45!important}
+  table{font-size:9.2pt!important;border-radius:10px!important}
+  th{position:static!important;background:#0f2f4a!important;color:#fff!important;padding:3mm 2.4mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  td{padding:3mm 2.4mm!important;line-height:1.55!important}
+  .pageBreak{page-break-before:always!important}
+  .copyBox{font-size:10.2pt!important;line-height:1.85!important;border-radius:10px!important;background:#fffaf0!important;border:1px solid #e7d6ae!important}
+  .small{font-size:8.5pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>YBM ECC 이천 제일고 실전 데이터룸</h1>
+    <p>이천제일고를 “입학 가능한 학교”로만 보지 않고, <b>보통과·특성화 계열 구조, 진학·취업 현황, 과목별 성취도, 영어 시험, 수행평가, 방과후·자격증, 동아리·진로활동</b>까지 함께 설명하는 학부모 상담용 자료입니다.</p>
+  </div>
+
+  <div class="schoolNav noPrint">
+  <a class="schoolBtn main" href="icheon_highschool_dataroom_home.html">🏠 이천 고교 데이터룸 홈</a>
+  <a class="schoolBtn" href="hyoyang_dataroom_final.html">효양고</a>
+  <a class="schoolBtn active" href="jeilgo_dataroom_final.html">제일고</a>
+  <a class="schoolBtn" href="dasan_dataroom_final.html">다산고</a>
+  <a class="schoolBtn" href="icheongo_dataroom_final.html">이천고</a>
+  <a class="schoolBtn" href="ihyeongo_dataroom_v2_final.html">이현고</a>
+</div>
+
+
+  <div class="toolbar noPrint">
+    <button onclick="window.print()">인쇄 / PDF 저장</button>
+    <button onclick="copyClosingComment()">마무리 코멘트 복사</button>
+    <a class="btn blue" href="tanya_admission_roadmap_stable_v13.html">메인 진로·대입 로드맵</a>
+  </div>
+
+  <div class="inlinePrintGuide noPrint">
+    <b>사용법</b> 각 섹션 제목 앞의 체크를 해제하면 화면에서는 확인용으로 흐리게 남고, 인쇄/PDF에서는 제외됩니다. 10번 마무리 코멘트는 그 자리에서 바로 수정할 수 있습니다.
+  </div>
+
+  <section class="card printSec" id="sec1" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec1" checked></label><span>1. 제일고 한 장 요약</span></span>
+    <h2>제일고는 “보통과 + 특성화 계열 + 진로직업교육” 학교입니다</h2>
+    <div class="notice blue">
+      이천제일고는 단순히 “공부가 약하면 가는 학교”로 설명하면 안 됩니다. 보통과와 특성화 계열이 함께 운영되고, 학생에 따라 <strong>4년제 진학, 전문대 진학, 자격증, 취업, 전공 실습, 동아리 활동</strong>이 서로 다른 로드맵으로 나뉩니다.
+    </div>
+    <div class="grid4">
+      <div class="kpi"><div class="big">75%</div><div class="small">졸업생 진학률<br>전문대+4년제 합계</div></div>
+      <div class="kpi"><div class="big">7.1%</div><div class="small">취업자 비율<br>졸업생 진로현황 기준</div></div>
+      <div class="kpi"><div class="big">계열 혼합</div><div class="small">7차일반·토목·원예·식품·기계·전자·요업</div></div>
+      <div class="kpi"><div class="big">수행 중심</div><div class="small">특성화 계열은 수행·실습·포트폴리오 비중 큼</div></div>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec2" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec2" checked></label><span>2. 제일고 입학 가능권</span></span>
+    <h2>입학 가능성보다 “입학 후 방향”이 더 중요합니다</h2>
+    <div class="notice gold">
+      상담 기준으로 제일고 인문계는 커트라인 154점, 평균내신 170점, 중학교 백분위 약 55%, 30명 학급 기준 약 17등 이미지로 설명할 수 있습니다. 다만 제일고는 입학 후 보통과/특성화 계열, 진학/자격증/취업 방향이 갈리므로 단순 합격 가능성보다 이후 로드맵이 중요합니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>구분</th><th>상담 표현</th><th>원장님 설명 포인트</th></tr>
+        <tr><td><b>입학 가능권</b></td><td>커트라인 154점 기준</td><td>지원 가능 여부를 보되, 효양고와 달리 진로 방향까지 함께 설명</td></tr>
+        <tr><td><b>평균권</b></td><td>평균내신 170점 기준</td><td>입학 후 국영수 기초 유지와 수행평가 관리가 중요</td></tr>
+        <tr><td><b>주의권</b></td><td>수학·영어 기초가 약한 학생</td><td>입학 후 성취도 E로 떨어질 수 있어 중3 겨울 보완 필요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec3" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec3" checked></label><span>3. 졸업생 진로현황</span></span>
+    <h2>제일고는 취업만 보는 학교가 아니라, 진학 비율이 높습니다</h2>
+    <div class="grid4">
+      <div class="kpi"><div class="big">336명</div><div class="small">전체 졸업자</div></div>
+      <div class="kpi"><div class="big">252명</div><div class="small">진학자 합계<br>75%</div></div>
+      <div class="kpi"><div class="big">121명</div><div class="small">4년제 대학<br>36%</div></div>
+      <div class="kpi"><div class="big">131명</div><div class="small">전문대학<br>39%</div></div>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>구분</th><th>졸업자</th><th>전문대</th><th>4년제 대학</th><th>진학자 계</th><th>취업자</th><th>기타</th></tr>
+        <tr><td><b>남</b></td><td>237</td><td>99</td><td>88</td><td>187</td><td>15</td><td>35</td></tr>
+        <tr><td><b>여</b></td><td>99</td><td>32</td><td>33</td><td>65</td><td>9</td><td>25</td></tr>
+        <tr><td><b>합계</b></td><td>336</td><td>131</td><td>121</td><td>252</td><td>24</td><td>60</td></tr>
+        <tr><td><b>비율</b></td><td>100%</td><td>39%</td><td>36%</td><td>75%</td><td>7.1%</td><td>17.9%</td></tr>
+      </table>
+    </div>
+    <div class="notice green" style="margin-top:14px">
+      학부모에게는 “제일고 = 취업만 하는 학교”가 아니라, <strong>진학 75% 학교</strong>로 설명하는 것이 좋습니다. 단, 4년제·전문대·취업·기타 흐름이 다양하므로 학생의 목표별 전략을 다르게 잡아야 합니다.
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec4" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec4" checked></label><span>4. 보통과·특성화 계열 구조</span></span>
+    <h2>제일고 상담은 “어느 계열인가”부터 시작해야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>계열/학과</th><th>상담 포인트</th><th>YBM ECC 연결</th></tr>
+        <tr><td><b>7차일반 / 보통과</b></td><td>대학 진학, 내신, 모의고사, 수능최저 관리 필요</td><td>영어 모의고사·논술형·수능형 독해 대비</td></tr>
+        <tr><td><b>디지털전자과</b></td><td>전자회로, 전자제품생산, 프로그래밍 등 전공 실습</td><td>전공 용어, 발표문, 포트폴리오 문장 관리</td></tr>
+        <tr><td><b>전산응용기계과</b></td><td>CNC, 선반·밀링, 3D프린팅, 컴퓨터활용생산</td><td>실습 기록과 자기평가서 정리</td></tr>
+        <tr><td><b>농업토목과</b></td><td>토목 제도·설계, 측량, 지적 등 실무형 과목</td><td>전공 보고서·수행평가 문장 보완</td></tr>
+        <tr><td><b>식품가공과</b></td><td>한국조리, 제과, 제빵, 식품위생 등 실습형 과목</td><td>자격증·실습 포트폴리오 정리</td></tr>
+        <tr><td><b>조경원예과</b></td><td>화훼재배, 조경식물관리, 농업기초기술</td><td>생명·환경·식물 관련 영어자료 활용</td></tr>
+        <tr><td><b>요업디자인과</b></td><td>도자기, 물레성형, 제품도자, 색채관리</td><td>디자인·공예 포트폴리오 설명문</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec5" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec5" checked></label><span>5. 과목별 학업성취도 핵심 분석</span></span>
+    <h2>제일고는 계열별로 영어·수학 격차가 큽니다</h2>
+    <div class="notice red">
+      교과별 학업성취 자료를 보면, 같은 1학년이라도 학과에 따라 평균과 A/B/C/D/E 분포가 크게 다릅니다. 특히 일부 특성화 계열에서는 수학과 영어 기초가 약한 학생들이 성취도 E로 몰리는 경향이 보입니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>상담 항목</th><th>자료에서 보이는 핵심</th><th>학부모 설명</th></tr>
+        <tr><td><b>1학년 수학 위험</b></td><td>요업디자인과 수학 E 86.4%, 전산응용기계과 E 85.9%, 농업토목과 E 90.9%, 조경원예과 E 91.3% 수준</td><td>중학교 수학 공백이 있으면 고1 첫 학기부터 크게 흔들릴 수 있음</td></tr>
+        <tr><td><b>1학년 영어 격차</b></td><td>디지털전자과 영어 평균 73.9점, 농업토목과 49.4점, 조경원예과 49.2점 등 계열별 차이 큼</td><td>제일고 영어는 계열별 기초 수준에 맞춘 관리가 필요</td></tr>
+        <tr><td><b>전체 영어</b></td><td>전체계열/전체학과 영어 평균 56.1점, E 비율 64.9% 자료 확인</td><td>“제일고 영어는 쉽다”가 아니라 기초가 약하면 바로 무너질 수 있음</td></tr>
+        <tr><td><b>전문교과</b></td><td>전공 실습 과목은 평균과 분포가 과목별로 크게 다름</td><td>지필보다 실습, 포트폴리오, 수행 태도, 자격증이 중요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec6" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec6" checked></label><span>6. 제일고 영어 시험·수행평가 구조</span></span>
+    <h2>제일고 영어는 “기초 영어 + 학습지 + 모의고사 + 수행평가” 구조입니다</h2>
+    <div class="notice blue">
+      제일고 영어는 계열에 따라 시험범위와 지필/수행 비율이 달라집니다. 보통과는 학습지·모의고사·논술형 문항이 중요하고, 특성화 계열은 기본영어·실용영어·수행평가 관리가 중요합니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>영역</th><th>제일고형 포인트</th><th>YBM ECC 관리법</th></tr>
+        <tr><td><b>시험지</b></td><td>대화문, 문화 지문, 빈칸, 내용 이해, 표현 선택 등</td><td>기초 문장 해석 + 선택지 근거 찾기</td></tr>
+        <tr><td><b>학습지</b></td><td>공통영어 시험 범위에 학습지가 포함될 수 있음</td><td>학교 프린트 누적 정리</td></tr>
+        <tr><td><b>모의고사</b></td><td>보통과는 3월 모의고사·수능특강 등과 연결 가능</td><td>고1부터 수능형 독해 입문</td></tr>
+        <tr><td><b>수행평가</b></td><td>발표, 글쓰기, 도표 분석, AI 활용 활동 가능</td><td>영어 발표문·쓰기·도표 설명 훈련</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec7" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec7" checked></label><span>7. 수행평가·실습·포트폴리오 관리</span></span>
+    <h2>제일고 특성화 계열은 실습 결과물이 성적과 진로 기록이 됩니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>자료 유형</th><th>핵심 내용</th><th>상담 포인트</th></tr>
+        <tr><td><b>컴퓨터활용생산 NCS</b></td><td>CNC 선반, CNC 밀링, 머시닝센터, 작업 공정, 포트폴리오</td><td>실습 결과와 과정 기록을 포트폴리오화</td></tr>
+        <tr><td><b>성공적인직업생활</b></td><td>직업의 의미, 기업과 산업, 에듀테크 퀴즈, 논리적 서술형 결과물</td><td>직업 가치관과 진로 보고서 연결</td></tr>
+        <tr><td><b>화훼재배 NCS</b></td><td>종자 발아, 삽목, 접목, 토양 관리, 실기평가, 결과물 평가</td><td>실습형 평가와 생명·환경 진로 연결</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec8" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec8" checked></label><span>8. 방과후·자격증·동아리 활용 전략</span></span>
+    <h2>제일고는 학교 안의 자원을 얼마나 활용하느냐가 중요합니다</h2>
+    <div class="grid3">
+      <div class="kpi"><div class="big">방과후</div><div class="small">기초국어·대수·통합과학·중학교 50일 수학 등 기초 보완</div></div>
+      <div class="kpi"><div class="big">자격증</div><div class="small">특성화 1·2학년 자격증 취득비 10만원 지원 자료</div></div>
+      <div class="kpi"><div class="big">동아리</div><div class="small">84개 동아리 기반 진로·세특 소재 확보 가능</div></div>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>활동</th><th>예시</th><th>상담 포인트</th></tr>
+        <tr><td><b>기초학력 방과후</b></td><td>공통국어, 통합과학, 대수, 중학교 50일 수학</td><td>입학 후 성취도 E를 막는 최소 방어선</td></tr>
+        <tr><td><b>자격증 방과후</b></td><td>전기기능사, 조경기능사, 한식조리, 제과제빵, ITQ 등</td><td>특성화 계열은 자격증 로드맵이 중요</td></tr>
+        <tr><td><b>진로 동아리</b></td><td>의료인문, 경영, 건축, 과학탐구, 영미문화 보고서 작성반 등</td><td>동아리를 세특·진로활동 소재로 연결</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec9" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec9" checked></label><span>9. YBM ECC 이천 제일고 포지셔닝</span></span>
+    <h2>제일고 학생은 영어 기초 + 수행평가 + 진로자료를 같이 관리해야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>제일고 위험 포인트</th><th>YBM ECC 대응</th><th>학부모에게 줄 메시지</th></tr>
+        <tr><td>영어·수학 기초가 약하면 성취도 E 위험</td><td>영어 단어·문장 해석·학교 프린트 누적 관리</td><td>“입학보다 입학 후 기초 과목 방어가 중요합니다.”</td></tr>
+        <tr><td>계열별 시험범위와 평가비율 차이</td><td>보통과/특성화 계열별 영어 관리 분리</td><td>“제일고 영어는 학과별로 다르게 봐야 합니다.”</td></tr>
+        <tr><td>수행·실습·포트폴리오 비중</td><td>발표문, 글쓰기, 자기평가서 문장 정리</td><td>“수행평가가 진로 기록의 재료가 됩니다.”</td></tr>
+        <tr><td>진학·전문대·취업 흐름이 다양</td><td>학생별 4년제/전문대/자격증/취업 로드맵 분기</td><td>“제일고는 학생별 목표에 따라 전략이 달라집니다.”</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec10" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec10" checked></label><span>10. 학부모 상담용 마무리 코멘트</span></span>
+    <h2>보고서 마지막에 넣을 마무리 문장</h2>
+    <div class="commentEditTools noPrint">
+      <div class="commentEditTitle">아래 문장을 직접 고치면 프린트용 코멘트에 바로 반영됩니다.</div>
+      <textarea id="closingEditor" oninput="syncClosingComment()">제일고 상담은 단순히 “우리 아이가 제일고에 갈 수 있느냐”에서 끝나면 안 됩니다. 이천제일고는 보통과와 특성화 계열이 함께 운영되는 학교이기 때문에, 입학 후 학생이 어느 계열에서 어떤 목표를 잡느냐에 따라 완전히 다른 로드맵이 필요합니다. 졸업생 진로현황을 보면 전체 졸업자 336명 중 252명이 진학하여 진학률이 75%이고, 4년제 대학 진학 36%, 전문대 진학 39%, 취업 7.1%로 나타납니다. 따라서 제일고는 취업만 보는 학교가 아니라, 진학·전문대·자격증·취업이 함께 열려 있는 학교로 이해해야 합니다. 다만 교과별 학업성취 자료를 보면 일부 특성화 계열에서는 수학과 영어의 E 비율이 높게 나타나므로, 입학 전부터 영어·수학 기초를 보완하지 않으면 고1 첫 학기부터 성취도가 낮아질 수 있습니다. YBM ECC 이천은 제일고 학생을 대상으로 영어 기초 문장력, 학교 학습지, 수행평가 글쓰기, 발표문, 자기평가서 문장을 함께 관리하여 학생이 보통과든 특성화 계열이든 자신의 진로 방향에 맞는 학교생활 기록을 만들 수 있도록 돕겠습니다.</textarea>
+      <div class="commentButtons">
+        <button onclick="restoreClosingComment()">기본 멘트 복원</button>
+        <button onclick="copyClosingComment()">코멘트 복사</button>
+      </div>
+    </div>
+    <div class="copyBox printComment" id="closingComment"></div>
+  </section>
+
+  <section class="card">
+    <span class="sectionLabel">자료 기준</span>
+    <p class="small">
+      본 자료는 사용자가 제공한 이천제일고 졸업생 진로현황, 교과별 학업성취 사항, 평가계획, 시험범위, 영어 시험지, 자격증 지원, 방과후, 동아리, 학교평가 관련 자료를 바탕으로 상담용으로 재구성한 것입니다. 실제 입학 가능권, 시험범위, 수행평가명, 평가비율, 학교 프로그램은 학년도에 따라 달라질 수 있으므로 최종 상담 전 학교 공지와 당해연도 자료를 다시 확인해야 합니다.
+    </p>
+  </section>
+</div>
+
+<script>
+function copyText(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText)
+    .then(()=>alert('복사되었습니다.'))
+    .catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+const DEFAULT_CLOSING = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+function syncClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  const box = document.getElementById('closingComment');
+  if(editor && box) box.innerText = editor.value;
+}
+function restoreClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  if(editor){ editor.value = DEFAULT_CLOSING; syncClosingComment(); }
+}
+function copyClosingComment(){
+  const text = document.getElementById('closingEditor')?.value || '';
+  navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+function initToggles(){
+  document.querySelectorAll('.printToggle').forEach(chk=>{
+    chk.onchange = function(){
+      const sec = document.getElementById(chk.dataset.target);
+      if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+    };
+  });
+  syncClosingComment();
+}
+document.addEventListener('DOMContentLoaded', initToggles);
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBM ECC 이천 이현고 실전 데이터룸 v2</title>
+<style>
+:root{
+  --navy:#0f2f4a;
+  --blue:#005088;
+  --violet:#6d28d9;
+  --bg:#eef3f8;
+  --card:#fff;
+  --line:#dbe3ee;
+  --text:#111827;
+  --muted:#64748b;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#f59e0b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#0f2f4a,#6d28d9);color:#fff;border-radius:28px;padding:34px 38px;margin-bottom:18px;box-shadow:0 18px 36px rgba(15,47,74,.22)}
+.hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px}
+.hero p{margin:12px 0 0;color:#ede9fe;line-height:1.8;font-size:16px;max-width:980px}
+.schoolNav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.schoolBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+.schoolBtn.active{background:#6d28d9;color:#fff;border-color:#6d28d9}
+.schoolBtn.main{background:#0f172a;color:#fff;border-color:#0f172a}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+button,.btn{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.blue{background:var(--blue)}
+.inlinePrintGuide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:16px;color:#475569;font-size:13px;line-height:1.65;box-shadow:0 8px 18px rgba(15,23,42,.04)}
+.inlinePrintGuide b{color:#0f2f4a;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.card h2{margin:0 0 14px;color:var(--navy);font-size:24px;letter-spacing:-.5px}
+.card h3{margin:18px 0 10px;color:var(--navy);font-size:18px}
+.sectionLabel{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#f3e8ff;color:#6d28d9;font-weight:900;font-size:13px;padding:6px 12px;margin-bottom:10px}
+.inlineCheck{display:inline-flex;align-items:center;margin:0;padding:0}
+.inlineCheck input{width:18px;height:18px;accent-color:#6d28d9;margin:0}
+.printSec.printExcluded{opacity:.45}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.notice{border-radius:20px;padding:17px;line-height:1.9;margin-bottom:15px;font-size:15px}
+.notice.blue{background:#eef6ff;border:1px solid #bfdbfe}
+.notice.gold{background:#fff7ed;border:1px solid #fed7aa}
+.notice.green{background:#f0fdf4;border:1px solid #bbf7d0}
+.notice.red{background:#fef2f2;border:1px solid #fecaca}
+.notice.violet{background:#f5f3ff;border:1px solid #ddd6fe}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px;text-align:center;min-height:110px}
+.kpi .big{font-size:28px;font-weight:900;color:var(--navy);line-height:1.15}
+.kpi .small{font-size:12px;color:#475569;line-height:1.55;margin-top:7px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th{background:var(--navy);color:#fff;padding:12px 10px;white-space:nowrap;text-align:center}
+td{border-bottom:1px solid var(--line);padding:12px 10px;line-height:1.7;vertical-align:top}
+td.center{text-align:center}
+.tableWrap{border:1px solid var(--line);border-radius:20px;overflow:auto;margin-top:10px}
+.tag{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;margin:2px}
+.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.gold{background:#fef3c7;color:#92400e}.tag.red{background:#fee2e2;color:#991b1b}.tag.violet{background:#ede9fe;color:#6d28d9}.tag.gray{background:#e5e7eb;color:#374151}
+.copyBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:17px;line-height:1.9;white-space:pre-line;font-size:15px}
+strong{color:#0f2f4a}
+.small{font-size:12px;color:#64748b;line-height:1.7}
+.pageBreak{page-break-before:always}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:280px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@media(max-width:980px){body{padding:12px}.grid4,.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:27px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important}
+  .toolbar,.inlinePrintGuide,.inlineCheck,.commentEditTools,.noPrint,.schoolNav{display:none!important}
+  .wrap{max-width:none!important;margin:0!important}
+  .printSec.printExcluded{display:none!important}
+  .hero{
+    border-radius:0!important;margin:0 0 7mm 0!important;padding:13mm 12mm 12mm!important;
+    box-shadow:none!important;background:linear-gradient(135deg,#0f2f4a,#6d28d9)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .hero h1{font-size:23pt!important;letter-spacing:-.7pt!important}
+  .hero p{font-size:10.5pt!important;line-height:1.65!important;color:#f3e8ff!important;max-width:170mm!important}
+  .card{
+    box-shadow:none!important;border:1px solid #d9e4ef!important;border-radius:12px!important;
+    padding:6mm!important;margin:0 0 6mm!important;page-break-inside:avoid!important;background:#fff!important;
+  }
+  .card h2{font-size:17pt!important;margin:0 0 4mm!important;color:#0f2f4a!important;letter-spacing:-.4pt!important}
+  .sectionLabel{background:#f3e8ff!important;color:#6d28d9!important;border:1px solid #ddd6fe!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .notice{font-size:10pt!important;line-height:1.75!important;border-radius:10px!important;padding:4mm!important}
+  .grid4,.grid3{gap:3mm!important}
+  .kpi{border-radius:10px!important;min-height:auto!important;padding:4mm!important}
+  .kpi .big{font-size:18pt!important}
+  .kpi .small{font-size:8.5pt!important;line-height:1.45!important}
+  table{font-size:9.2pt!important;border-radius:10px!important}
+  th{position:static!important;background:#0f2f4a!important;color:#fff!important;padding:3mm 2.4mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  td{padding:3mm 2.4mm!important;line-height:1.55!important}
+  .pageBreak{page-break-before:always!important}
+  .copyBox{font-size:10.2pt!important;line-height:1.85!important;border-radius:10px!important;background:#fffaf0!important;border:1px solid #e7d6ae!important}
+  .small{font-size:8.5pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>YBM ECC 이천 이현고 실전 데이터룸 v2</h1>
+    <p>이현고를 <b>진학형 일반고 + 고교학점제 + 독서·인문학 + 창의공학·정보 융합 + 고난도 변형 영어 내신</b>으로 분석한 학부모 상담용 자료입니다. 이현고는 “기본을 잘하면 되는 학교”가 아니라, 실제 이해력과 변형 대응력이 필요한 학교로 봐야 합니다.</p>
+  </div>
+
+  <div class="schoolNav noPrint">
+  <a class="schoolBtn main" href="icheon_highschool_dataroom_home.html">🏠 이천 고교 데이터룸 홈</a>
+  <a class="schoolBtn" href="hyoyang_dataroom_final.html">효양고</a>
+  <a class="schoolBtn" href="jeilgo_dataroom_final.html">제일고</a>
+  <a class="schoolBtn" href="dasan_dataroom_final.html">다산고</a>
+  <a class="schoolBtn" href="icheongo_dataroom_final.html">이천고</a>
+  <a class="schoolBtn active" href="ihyeongo_dataroom_v2_final.html">이현고</a>
+</div>
+
+
+  <div class="toolbar noPrint">
+    <button onclick="window.print()">인쇄 / PDF 저장</button>
+    <button onclick="copyClosingComment()">마무리 코멘트 복사</button>
+    <a class="btn blue" href="tanya_admission_roadmap_stable_v13.html">메인 진로·대입 로드맵</a>
+  </div>
+
+  <div class="inlinePrintGuide noPrint">
+    <b>사용법</b> 각 섹션 제목 앞의 체크를 해제하면 화면에서는 확인용으로 흐리게 남고, 인쇄/PDF에서는 제외됩니다. 10번 마무리 코멘트는 그 자리에서 바로 수정할 수 있습니다.
+  </div>
+
+  <section class="card printSec" id="sec1" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec1" checked></label><span>1. 이현고 한 장 요약</span></span>
+    <h2>이현고는 “진학형 일반고 + 변형형 영어 내신 + 프로젝트형 교육과정”입니다</h2>
+    <div class="notice violet">
+      이현고는 진학률 74.1%, 4년제 대학 진학 65.1%의 진학형 일반고입니다. 학교 교육과정은 <strong>고교학점제, 독서·인문학, 창의공학·정보 융합, 글로벌 역량, 공동교육과정, 소인수 강좌, SLAT</strong> 등으로 구성되어 있어, 단순 지필 성적뿐 아니라 탐구·발표·독서·세특 소재 관리가 중요합니다.
+    </div>
+    <div class="grid4">
+      <div class="kpi"><div class="big">74.1%</div><div class="small">졸업생 진학률<br>전문대+4년제 합계</div></div>
+      <div class="kpi"><div class="big">65.1%</div><div class="small">4년제 대학 진학<br>졸업생 진로현황 기준</div></div>
+      <div class="kpi"><div class="big">변형형</div><div class="small">영어 내신<br>표현·구조·의미 변형</div></div>
+      <div class="kpi"><div class="big">프로젝트</div><div class="small">독서·공학·정보·탐구<br>세특 소재 다수</div></div>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec2" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec2" checked></label><span>2. 졸업생 진로현황</span></span>
+    <h2>이현고는 4년제 진학 비중이 높은 진학형 일반고입니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>구분</th><th>졸업자</th><th>전문대</th><th>4년제 대학</th><th>진학자 계</th><th>취업자</th><th>기타</th></tr>
+        <tr><td><b>남</b></td><td>72</td><td>6</td><td>41</td><td>47</td><td>0</td><td>25</td></tr>
+        <tr><td><b>여</b></td><td>183</td><td>17</td><td>125</td><td>142</td><td>0</td><td>41</td></tr>
+        <tr><td><b>합계</b></td><td>255</td><td>23</td><td>166</td><td>189</td><td>0</td><td>66</td></tr>
+        <tr><td><b>비율</b></td><td>100%</td><td>9.0%</td><td>65.1%</td><td>74.1%</td><td>0%</td><td>25.9%</td></tr>
+      </table>
+    </div>
+    <div class="notice green" style="margin-top:14px">
+      학부모 상담에서는 “이현고는 취업형 학교가 아니라 4년제 진학 비중이 높은 일반고”라고 설명할 수 있습니다. 다만 기타 비율이 25.9%로 적지 않으므로, 학생의 목표 대학군과 과목별 성취도에 맞춘 현실적인 로드맵이 필요합니다.
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec3" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec3" checked></label><span>3. 학교 운영 핵심</span></span>
+    <h2>이현고의 강점은 독서·인문학과 창의공학·정보 융합입니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학교 자료</th><th>핵심 내용</th><th>상담 해석</th></tr>
+        <tr><td><b>고교학점제</b></td><td>학생 맞춤형 선택과목 확대, 공동교육과정·소인수강좌 운영, 진로집중형 학교자율교육과정 주간</td><td>과목 선택과 진로 방향 설정이 중요</td></tr>
+        <tr><td><b>독서·인문학</b></td><td>모닝북리더스, 북잡 프로젝트, 책함성, 문학의 밤, 사제동행 독서토론</td><td>국어·영어·인문사회 계열 세특 소재가 풍부</td></tr>
+        <tr><td><b>창의공학·정보</b></td><td>창의공학 프로젝트, IT, 빅데이터, 영상미디어, 과학심화 탐구교실, 사이언스 세미나, 랩스 리포팅</td><td>공학·과학·AI·미디어 계열 탐구보고서 소재로 연결 가능</td></tr>
+        <tr><td><b>글로벌 역량</b></td><td>일본·중국 고등학교와 온라인 주제 발표·토론, 원어민 협력수업, 언어캠프, 세계시민교육</td><td>영어 발표·영문 자료·국제이슈 탐구와 연결 가능</td></tr>
+        <tr><td><b>책임지도</b></td><td>기초학력과 최소성취수준 보장, 학생 맞춤형 책임지도 프로그램</td><td>상위권뿐 아니라 하위권 보완 체계도 상담 포인트</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec4" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec4" checked></label><span>4. 2024학년도 1학년 성취도 분석</span></span>
+    <h2>고1은 영어는 비교적 안정적이지만, 국어·통합과학·기술가정에서 하위권이 생깁니다</h2>
+    <div class="notice blue">
+      2024학년도 이현고 1학년 자료 기준, 영어는 1학기 평균 73.0, E 4.7%, 2학기 평균 70.4, E 7.2%로 하위권 비율은 크지 않습니다. 그러나 국어 2학기 E 23.9%, 통합과학 2학기 E 19.6%, 기술·가정 1학기 E 16.7%로 과목별 위험이 다르게 나타납니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목</th><th>1학기 평균</th><th>E 비율</th><th>2학기 평균</th><th>E 비율</th><th>상담 해석</th></tr>
+        <tr><td><b>국어</b></td><td>74.6</td><td>12.7%</td><td>68.9</td><td>23.9%</td><td>문해력과 독서 기반이 약하면 2학기부터 흔들림</td></tr>
+        <tr><td><b>수학</b></td><td>70.9</td><td>8.7%</td><td>69.6</td><td>10.5%</td><td>기초는 비교적 안정적이나 상위권 변별 필요</td></tr>
+        <tr><td><b>영어</b></td><td>73.0</td><td>4.7%</td><td>70.4</td><td>7.2%</td><td>분포는 안정적이나 실제 시험은 변형 대응력이 관건</td></tr>
+        <tr><td><b>통합과학</b></td><td>77.4</td><td>11.3%</td><td>71.5</td><td>19.6%</td><td>과학 탐구형 학생도 2학기 난도 상승 대비 필요</td></tr>
+        <tr><td><b>기술·가정</b></td><td>68.8</td><td>16.7%</td><td>75.0</td><td>10.1%</td><td>실생활·자료해석형 평가 대비 필요</td></tr>
+        <tr><td><b>정보</b></td><td>78.8</td><td>5.8%</td><td>78.6</td><td>8.7%</td><td>정보·공학 진로 학생은 세특 소재로 확장 가능</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec5" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec5" checked></label><span>5. 2·3학년 주요 과목 위험도</span></span>
+    <h2>이현고는 고2 수학·확통, 고3 영어독해와작문에서 크게 갈립니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학년</th><th>과목</th><th>자료 포인트</th><th>상담 해석</th></tr>
+        <tr><td><b>2학년</b></td><td>수학Ⅰ</td><td>1학기 평균 61.8, E 24.8%</td><td>고2 수학은 상위권 유지의 첫 분기점</td></tr>
+        <tr><td><b>2학년</b></td><td>수학Ⅱ</td><td>2학기 평균 58.1, E 26.0%</td><td>수학Ⅱ에서 등급 하락 가능성이 큼</td></tr>
+        <tr><td><b>2학년</b></td><td>확률과 통계</td><td>1학기 E 43.8%, 2학기 E 40.4%</td><td>인문계 학생도 수학 방어가 중요</td></tr>
+        <tr><td><b>2학년</b></td><td>영어Ⅰ/영어Ⅱ</td><td>영어Ⅰ E 10.9%, 영어Ⅱ E 19.4%</td><td>고2부터 수능형 독해 체력이 필요</td></tr>
+        <tr><td><b>3학년</b></td><td>영어 독해와 작문</td><td>2학기 평균 56.3, E 61.0%</td><td>고3 영어독작은 내신·수능최저 방어의 핵심</td></tr>
+        <tr><td><b>3학년</b></td><td>언어와 매체</td><td>1학기 평균 63.0, E 43.7%</td><td>국어 문법·독서 기반이 약하면 고3에서 크게 흔들림</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec6" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec6" checked></label><span>6. 실제 공통영어1 시험지 분석</span></span>
+    <h2>이현고 영어는 “표현·구조·의미를 바꿔 진짜 이해를 묻는 시험”입니다</h2>
+    <div class="notice red">
+      제공된 이현고 1학년 1학기 공통영어1 시험지는 학생 체감 난도가 높은 변형형 시험입니다. 핵심은 본문 문장과 단어가 그대로 나오지 않는다는 점입니다. 표현을 바꾸고, 구조를 변형하고, 의미를 꼬아서 “지문을 정말 이해했는가”를 묻는 방식입니다. 체감상 어려웠다는 반응이 많았고, 단순 암기식 공부로는 대응하기 어렵습니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>출제 특징</th><th>자료에서 보이는 포인트</th><th>YBM ECC 관리 포인트</th></tr>
+        <tr><td><b>표현 변형</b></td><td>지문 속 단어와 선택지 표현이 그대로 대응되지 않음</td><td>동의어·반의어·패러프레이징 훈련</td></tr>
+        <tr><td><b>구조 변형</b></td><td>문장 순서, 삽입, 요약, 흐름 판단에서 구조 이해 요구</td><td>문단 구조, 주제문, 연결사, 지시어 추적</td></tr>
+        <tr><td><b>의미 꼬기</b></td><td>선택지가 비슷하게 보여도 세부 의미 차이로 정답 결정</td><td>선택지 근거 표시와 오답 제거 훈련</td></tr>
+        <tr><td><b>고난도 체감</b></td><td>“괜찮았다”보다 “너무 어려웠다”는 반응이 많음</td><td>시험 전 변형문제 반복과 실전 시간 관리 필요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec7" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec7" checked></label><span>7. 이현고 국·영·수·사·과 수행평가·세특 소재맵</span></span>
+    <h2>이현고는 학년별로 수행평가와 세특 소재가 분명히 달라집니다</h2>
+    <div class="notice violet">
+      이현고 자료는 전과목이 있지만, 학부모 상담용 데이터룸에는 <strong>국어·영어·수학·사회·과학</strong> 중심으로 압축했습니다. 핵심은 “어떤 과목에서 어떤 활동이 세특 재료가 되는가”를 보여주는 것입니다.
+    </div>
+
+    <h3>1학년: 고등 적응 + 변형형 영어 + 문해력 기반</h3>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목군</th><th>핵심 관리 포인트</th><th>YBM ECC 상담 포인트</th></tr>
+        <tr><td><b>국어</b></td><td>문해력, 독서, 요약, 글의 구조 파악</td><td>이현고는 독서·인문학 프로그램이 강하므로 국어 문해력이 세특의 바탕</td></tr>
+        <tr><td><b>영어</b></td><td>본문 암기보다 표현 변형, 구조 변형, 의미 변형 대응</td><td>중3 겨울부터 패러프레이징·선택지 근거 표시·구문독해 훈련 필요</td></tr>
+        <tr><td><b>수학</b></td><td>고1 기본 수학의 안정적 유지</td><td>고2 수학Ⅰ·수학Ⅱ·확통으로 넘어가기 전 기본기 확인</td></tr>
+        <tr><td><b>사회·과학</b></td><td>통합사회·통합과학의 자료해석과 탐구형 활동</td><td>희망계열이 불분명한 학생도 탐구 주제의 씨앗을 만들 수 있음</td></tr>
+      </table>
+    </div>
+
+    <h3>2학년: 선택과목 + 수행평가 + 진로형 탐구의 시작</h3>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목</th><th>자료에서 보이는 수행·탐구 소재</th><th>상담 활용</th></tr>
+        <tr><td><b>영어Ⅰ</b></td><td>건강·스트레스, 광고 재구성, 무형문화유산 소개, 우주탐사 글쓰기, 소비자·판매자 역할극</td><td>영어 내신을 진로형 글쓰기·발표·프로젝트로 연결</td></tr>
+        <tr><td><b>영어권 문화</b></td><td>푸드트럭 제작, 뉴질랜드 매너 조사, 국경일 비교, 캐나다 학생문화 발표</td><td>문화 비교·세계시민·영어 발표 세특 소재</td></tr>
+        <tr><td><b>수학Ⅰ</b></td><td>지수·로그, 삼각함수, 수열, 실생활 활용, 그래프 탐구</td><td>단순 풀이보다 탐구 과정과 수학적 설명력을 관리</td></tr>
+        <tr><td><b>물리학Ⅰ</b></td><td>운동, 뉴턴 법칙, 운동량 보존, 충격량, 열역학, 특수상대성이론</td><td>공학·AI·물리 계열 학생의 보고서/논술 소재</td></tr>
+        <tr><td><b>화학Ⅰ</b></td><td>탄소화합물, 몰, 몰농도, 원자모형, 주기율표, 화학반응식</td><td>약학·화학·공학 계열 학생의 탐구 소재</td></tr>
+        <tr><td><b>생명과학Ⅰ</b></td><td>효모 실험, 물질대사, 신경계, 호르몬, 질병 조사, 진로 연계 생명과학 연구</td><td>의학·간호·바이오 계열 학생에게 매우 강한 소재</td></tr>
+        <tr><td><b>지구과학Ⅰ</b></td><td>판구조론, 지층 해석, 절대연령, 태풍, 악기상, 기상자료 분석</td><td>환경·지구과학·기후·재난안전 주제로 확장</td></tr>
+        <tr><td><b>사회</b></td><td>사회현상 분석, 세계시민, 다문화, 비교문화, 토론형 활동</td><td>인문·상경·교육·사회계열 세특 소재로 연결</td></tr>
+      </table>
+    </div>
+
+    <h3>3학년: 내신 마무리 + 수능최저 + 생기부 최종 정리</h3>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목군</th><th>3학년 자료에서 보이는 핵심</th><th>상담 활용</th></tr>
+        <tr><td><b>국어</b></td><td>화법과 작문: 면접 대본, 설득글, 성찰글 / 언어와 매체: 매체 분석, 국어생활 탐구 / 심화국어: 정보 수집·분석, 비판적 사고 / 논술: 신문 스크랩, 사설 토론, 분석적 글쓰기</td><td>고3 국어는 단순 독해가 아니라 면접·논술·비판적 사고 기록으로 정리</td></tr>
+        <tr><td><b>영어</b></td><td>영어독해와작문: 주제·요지·세부정보·논리관계·함축의미 추론·영어 글쓰기 / 진로영어: 직업 가치 발표, 진로 보고서, 프레젠테이션</td><td>영어 내신과 진로형 세특을 동시에 마무리하는 핵심 과목</td></tr>
+        <tr><td><b>수학</b></td><td>미적분: 수열의 극한, 급수, 지수·로그함수 극한과 미분, 삼각함수 미분 / 기하: 포물선·타원·쌍곡선·벡터 / 심화수학Ⅰ: 방정식·부등식·지수로그·삼각함수 심화</td><td>고3 수학은 풀이 결과뿐 아니라 문제 해결 과정과 의사소통 능력까지 관리</td></tr>
+        <tr><td><b>사회</b></td><td>사회문화: 양적·질적 연구, 자료수집 방법, 연구윤리, 사회현상 분석</td><td>상경·사회·교육·심리 계열 학생의 탐구보고서 핵심 소재</td></tr>
+        <tr><td><b>과학</b></td><td>물리학Ⅱ: 구조물 안정성, 벡터, 포물선 운동, 케플러 법칙 / 화학Ⅱ: 기체·용액·농도·엔탈피·평형 / 지구과학Ⅱ: 지구 내부 구조, 지진파, 지구 자기장 / 생활과 과학: 건강·식품·건축·교통·문화 속 과학</td><td>자연계 학생은 실험·자료해석·논술·구술형 평가까지 진로 기록으로 연결</td></tr>
+      </table>
+    </div>
+  </section>
+
+
+  <section class="card printSec pageBreak" id="sec8" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec8" checked></label><span>8. 평가·수업 운영 상담 포인트</span></span>
+    <h2>이현고는 평가 공정성과 수업 개선 체계가 뚜렷합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>항목</th><th>핵심 내용</th><th>상담 포인트</th></tr>
+        <tr><td><b>학업성적관리</b></td><td>평가·관리의 투명성, 공정성, 객관성, 신뢰도 제고를 목적</td><td>지필·수행 기준을 반드시 확인하고, 수행평가도 계획적으로 관리</td></tr>
+        <tr><td><b>학교평가</b></td><td>에듀테크 활용 수업, 기초학력 보장, 미래교육 역량 강화, 핵심역량 교육과정 운영</td><td>학교가 미래교육·기초학력·학생 맞춤형 교육을 함께 강조</td></tr>
+        <tr><td><b>자율장학</b></td><td>교과협의회, 전문적 학습공동체, 수업 공개, 평가 문항 개발</td><td>교사들이 수업·평가를 공동 연구하는 구조</td></tr>
+        <tr><td><b>공동교육과정</b></td><td>학생 선택권 확대와 진로 맞춤 과목 운영</td><td>상위권은 학교 밖 공동교육과정까지 확인해야 함</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec9" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec9" checked></label><span>9. YBM ECC 이천 이현고 포지셔닝</span></span>
+    <h2>이현고 학생은 영어 변형 대응 + 독서·탐구 세특을 함께 관리해야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>이현고 핵심 포인트</th><th>YBM ECC 대응</th><th>학부모 메시지</th></tr>
+        <tr><td>4년제 진학 비중이 높음</td><td>내신·수능형 독해·진로형 세특 동시 관리</td><td>“이현고는 진학형 일반고로 접근해야 합니다.”</td></tr>
+        <tr><td>영어 시험이 변형형</td><td>표현 변형, 구조 변형, 의미 변형, 선택지 근거 훈련</td><td>“본문 암기만으로는 이현고 영어를 버티기 어렵습니다.”</td></tr>
+        <tr><td>독서·인문학 프로그램이 강함</td><td>영어 자료와 독서 기반 탐구보고서 연결</td><td>“영어는 독서·탐구·발표를 확장하는 도구입니다.”</td></tr>
+        <tr><td>창의공학·정보 융합 운영</td><td>AI·공학·미디어 영어 자료로 세특 소재 구성</td><td>“학생 진로에 맞는 영어 자료 활용이 차별화 포인트입니다.”</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec10" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec10" checked></label><span>10. 학부모 상담용 마무리 코멘트</span></span>
+    <h2>보고서 마지막에 넣을 마무리 문장</h2>
+    <div class="commentEditTools noPrint">
+      <div class="commentEditTitle">아래 문장을 직접 고치면 프린트용 코멘트에 바로 반영됩니다.</div>
+      <textarea id="closingEditor" oninput="syncClosingComment()">이현고 상담은 단순히 “우리 아이가 이현고에 갈 수 있느냐”에서 끝나면 안 됩니다. 제공된 졸업생 진로현황을 보면 이현고는 전체 졸업자 255명 중 189명이 진학하여 진학률이 74.1%이고, 그중 4년제 대학 진학 비율이 65.1%로 높은 진학형 일반고입니다. 또한 학교 교육과정 자료를 보면 이현고는 고교학점제, 독서·인문학 프로그램, 창의공학·정보 융합 프로젝트, 공동교육과정, 소인수 강좌, 학교주도 활동시간을 통해 학생의 진로와 탐구활동을 연결하려는 성격이 강합니다. 특히 실제 이현고 1학년 공통영어1 시험은 본문 문장과 단어가 그대로 나오는 암기형 시험이 아니라, 표현을 바꾸고 구조를 변형하며 의미를 꼬아 “정말 이해했는가”를 묻는 변형형 시험입니다. 2학년부터는 영어Ⅰ, 영어권 문화, 수학Ⅰ, 물리·화학·생명·지구과학Ⅰ 등 선택과목의 수행평가가 본격적으로 세특 소재가 되고, 3학년은 영어독해와작문, 진로영어, 화법과작문, 언어와매체, 논술, 미적분, 기하, 사회문화, 과학Ⅱ 과목을 통해 내신 마무리와 생기부 최종 정리가 동시에 진행됩니다. 따라서 이현고를 목표로 하는 학생은 중3 겨울부터 고등 어휘, 구문독해, 문단 구조, 선택지 근거 표시, 동의어·패러프레이징 훈련을 시작하고, 고2 이후에는 과목별 수행평가를 진로형 탐구보고서와 발표 자료로 연결해야 합니다. YBM ECC 이천은 이현고 학생을 대상으로 영어 내신을 단순 암기로 관리하는 데서 그치지 않고, 변형문제 대응력, 수능형 독해력, 국·영·수·사·과 수행평가 소재 정리, 진로형 탐구보고서, 발표문, 자기평가서 문장까지 연결하여 학생의 내신과 세특이 함께 살아나도록 관리하겠습니다.</textarea>
+      <div class="commentButtons">
+        <button onclick="restoreClosingComment()">기본 멘트 복원</button>
+        <button onclick="copyClosingComment()">코멘트 복사</button>
+      </div>
+    </div>
+    <div class="copyBox printComment" id="closingComment"></div>
+  </section>
+
+  <section class="card">
+    <span class="sectionLabel">자료 기준</span>
+    <p class="small">
+      본 자료는 사용자가 제공한 이현고 졸업생 진로현황, 2024학년도 교과별 학업성취 사항, 2025학년도 학교 교육과정 운영계획서, 학교평가 영역 및 평가 지표, 학업성적관리규정, 자율장학/수업공개 자료, 2026학년도 1학년 1학기 공통영어1 시험지와 시험 체감 분석 내용을 바탕으로 상담용으로 재구성한 것입니다. 실제 시험범위, 평가비율, 수행평가명, 학교 프로그램은 학년도에 따라 달라질 수 있으므로 최종 상담 전 학교 공지와 당해연도 자료를 다시 확인해야 합니다.
+    </p>
+  </section>
+</div>
+
+<script>
+const DEFAULT_CLOSING = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+function syncClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  const box = document.getElementById('closingComment');
+  if(editor && box) box.innerText = editor.value;
+}
+function restoreClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  if(editor){ editor.value = DEFAULT_CLOSING; syncClosingComment(); }
+}
+function copyClosingComment(){
+  const text = document.getElementById('closingEditor')?.value || '';
+  navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+function initToggles(){
+  document.querySelectorAll('.printToggle').forEach(chk=>{
+    chk.onchange = function(){
+      const sec = document.getElementById(chk.dataset.target);
+      if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+    };
+  });
+  syncClosingComment();
+}
+document.addEventListener('DOMContentLoaded', initToggles);
+</script>
+</body>
+</html>

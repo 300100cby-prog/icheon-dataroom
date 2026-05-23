@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBM ECC 이천 다산고 실전 데이터룸 v1</title>
+<style>
+:root{
+  --navy:#0f2f4a;
+  --blue:#005088;
+  --teal:#0f766e;
+  --purple:#6d28d9;
+  --bg:#eef3f8;
+  --card:#fff;
+  --line:#dbe3ee;
+  --text:#111827;
+  --muted:#64748b;
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#f59e0b;
+  --softBlue:#eff6ff;
+  --softGold:#fff8e1;
+  --softGreen:#f0fdf4;
+  --softRed:#fef2f2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#123554,#006b7a);color:#fff;border-radius:28px;padding:34px 38px;margin-bottom:18px;box-shadow:0 18px 36px rgba(15,47,74,.22)}
+.hero h1{margin:0;font-size:34px;font-weight:900;letter-spacing:-1px}
+.hero p{margin:12px 0 0;color:#dbeafe;line-height:1.8;font-size:16px;max-width:980px}
+.schoolNav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.schoolBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px rgba(15,23,42,.04)}
+.schoolBtn.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.schoolBtn.main{background:#0f172a;color:#fff;border-color:#0f172a}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+button,.btn{border:0;border-radius:12px;background:#0f172a;color:white;font-weight:900;padding:12px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.blue{background:var(--blue)}.btn.gold{background:#fff8e1;color:#92400e;border:1px solid #fde68a}
+.inlinePrintGuide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin-bottom:16px;color:#475569;font-size:13px;line-height:1.65;box-shadow:0 8px 18px rgba(15,23,42,.04)}
+.inlinePrintGuide b{color:#0f2f4a;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.card h2{margin:0 0 14px;color:var(--navy);font-size:24px;letter-spacing:-.5px}
+.card h3{margin:18px 0 10px;color:var(--navy);font-size:18px}
+.sectionLabel{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#ecfeff;color:#0f766e;font-weight:900;font-size:13px;padding:6px 12px;margin-bottom:10px}
+.inlineCheck{display:inline-flex;align-items:center;margin:0;padding:0}
+.inlineCheck input{width:18px;height:18px;accent-color:#0f766e;margin:0}
+.printSec.printExcluded{opacity:.45}
+.printSec.printExcluded::after{content:"프린트 제외됨";display:block;margin-top:10px;color:#dc2626;font-size:12px;font-weight:900}
+.notice{border-radius:20px;padding:17px;line-height:1.9;margin-bottom:15px;font-size:15px}
+.notice.blue{background:#eef6ff;border:1px solid #bfdbfe}
+.notice.gold{background:#fff7ed;border:1px solid #fed7aa}
+.notice.green{background:#f0fdf4;border:1px solid #bbf7d0}
+.notice.red{background:#fef2f2;border:1px solid #fecaca}
+.notice.teal{background:#ecfeff;border:1px solid #99f6e4}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px;text-align:center;min-height:110px}
+.kpi .big{font-size:28px;font-weight:900;color:var(--navy);line-height:1.15}
+.kpi .small{font-size:12px;color:#475569;line-height:1.55;margin-top:7px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th{background:var(--navy);color:#fff;padding:12px 10px;white-space:nowrap;text-align:center}
+td{border-bottom:1px solid var(--line);padding:12px 10px;line-height:1.7;vertical-align:top}
+td.center{text-align:center}
+.tableWrap{border:1px solid var(--line);border-radius:20px;overflow:auto;margin-top:10px}
+.tag{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900;margin:2px}
+.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.gold{background:#fef3c7;color:#92400e}.tag.red{background:#fee2e2;color:#991b1b}.tag.teal{background:#ccfbf1;color:#0f766e}.tag.gray{background:#e5e7eb;color:#374151}.tag.purple{background:#ede9fe;color:#6d28d9}
+.copyBox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:18px;padding:17px;line-height:1.9;white-space:pre-line;font-size:15px}
+strong{color:#0f2f4a}
+.small{font-size:12px;color:#64748b;line-height:1.7}
+.pageBreak{page-break-before:always}
+.footerNote{font-size:12px;color:#64748b;line-height:1.7;margin-top:8px}
+.commentEditTools{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0 12px}
+.commentEditTitle{font-weight:900;color:#0f2f4a;margin-bottom:8px;font-size:13px}
+#closingEditor{width:100%;min-height:270px;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-family:inherit;font-size:15px;line-height:1.85;resize:vertical;background:#fff;color:#1f2937}
+.commentButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.commentButtons button{border:1px solid var(--line);background:#fff;color:#0f2f4a;border-radius:11px;padding:9px 12px;font-weight:900;cursor:pointer}
+.commentButtons button:first-child{background:#fff7ed;color:#92400e;border-color:#fed7aa}
+@media(max-width:980px){body{padding:12px}.grid4,.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:27px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:#fff!important;padding:0!important}
+  .toolbar,.inlinePrintGuide,.inlineCheck,.commentEditTools,.noPrint,.schoolNav{display:none!important}
+  .wrap{max-width:none!important;margin:0!important}
+  .printSec.printExcluded{display:none!important}
+  .hero{
+    border-radius:0!important;margin:0 0 7mm 0!important;padding:13mm 12mm 12mm!important;
+    box-shadow:none!important;background:linear-gradient(135deg,#0f2f4a,#006b7a)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .hero h1{font-size:23pt!important;letter-spacing:-.7pt!important}
+  .hero p{font-size:10.5pt!important;line-height:1.65!important;color:#eaf3ff!important;max-width:170mm!important}
+  .card{
+    box-shadow:none!important;border:1px solid #d9e4ef!important;border-radius:12px!important;
+    padding:6mm!important;margin:0 0 6mm!important;page-break-inside:avoid!important;background:#fff!important;
+  }
+  .card h2{font-size:17pt!important;margin:0 0 4mm!important;color:#0f2f4a!important;letter-spacing:-.4pt!important}
+  .sectionLabel{background:#ecfeff!important;color:#0f766e!important;border:1px solid #99f6e4!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .notice{font-size:10pt!important;line-height:1.75!important;border-radius:10px!important;padding:4mm!important}
+  .grid4,.grid3{gap:3mm!important}
+  .kpi{border-radius:10px!important;min-height:auto!important;padding:4mm!important}
+  .kpi .big{font-size:18pt!important}
+  .kpi .small{font-size:8.5pt!important;line-height:1.45!important}
+  table{font-size:9.2pt!important;border-radius:10px!important}
+  th{position:static!important;background:#0f2f4a!important;color:#fff!important;padding:3mm 2.4mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  td{padding:3mm 2.4mm!important;line-height:1.55!important}
+  .pageBreak{page-break-before:always!important}
+  .copyBox{font-size:10.2pt!important;line-height:1.85!important;border-radius:10px!important;background:#fffaf0!important;border:1px solid #e7d6ae!important}
+  .small{font-size:8.5pt!important}
+  a{color:inherit!important;text-decoration:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>YBM ECC 이천 다산고 실전 데이터룸 v1</h1>
+    <p>다산고를 <b>보통과·보건간호과·스마트콘텐츠/의료정보 계열</b>로 나누어 보고, 졸업생 진로현황, 과목별 성취도, 실제 공통영어1 시험지, 수행평가·탐구·진로활동까지 연결하는 학부모 상담용 자료입니다.</p>
+  </div>
+
+  <div class="schoolNav noPrint">
+  <a class="schoolBtn main" href="icheon_highschool_dataroom_home.html">🏠 이천 고교 데이터룸 홈</a>
+  <a class="schoolBtn" href="hyoyang_dataroom_final.html">효양고</a>
+  <a class="schoolBtn" href="jeilgo_dataroom_final.html">제일고</a>
+  <a class="schoolBtn active" href="dasan_dataroom_final.html">다산고</a>
+  <a class="schoolBtn" href="icheongo_dataroom_final.html">이천고</a>
+  <a class="schoolBtn" href="ihyeongo_dataroom_v2_final.html">이현고</a>
+</div>
+
+
+  <div class="toolbar noPrint">
+    <button onclick="window.print()">인쇄 / PDF 저장</button>
+    <button onclick="copyClosingComment()">마무리 코멘트 복사</button>
+    <a class="btn blue" href="tanya_admission_roadmap_stable_v13.html">메인 진로·대입 로드맵</a>
+  </div>
+
+  <div class="inlinePrintGuide noPrint">
+    <b>사용법</b> 각 섹션 제목 앞의 체크를 해제하면 화면에서는 흐리게 남고, 인쇄/PDF에서는 제외됩니다. 10번 마무리 코멘트는 그 자리에서 바로 수정할 수 있습니다.
+  </div>
+
+  <section class="card printSec" id="sec1" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec1" checked></label><span>1. 다산고 한 장 요약</span></span>
+    <h2>다산고는 “진학률 높은 학교 + 보건·의료·콘텐츠 계열”로 봐야 합니다</h2>
+    <div class="notice teal">
+      다산고는 단순 일반고가 아니라 <strong>일반학과, 보건간호과, 스마트콘텐츠/의료정보 계열</strong>이 함께 보이는 학교입니다. 졸업생 진로현황은 진학 비중이 매우 높고, 교과 성취도 자료에서는 영어·수학·과학의 계열별 격차가 뚜렷하게 나타납니다.
+    </div>
+    <div class="grid4">
+      <div class="kpi"><div class="big">89.7%</div><div class="small">졸업생 진학률<br>전문대+4년제 합계</div></div>
+      <div class="kpi"><div class="big">77.3%</div><div class="small">4년제 대학 진학<br>졸업생 진로현황 기준</div></div>
+      <div class="kpi"><div class="big">3.2%</div><div class="small">취업자 비율<br>진학 중심 흐름</div></div>
+      <div class="kpi"><div class="big">계열 분리</div><div class="small">일반학과·보건간호과·스마트콘텐츠/의료정보</div></div>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec2" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec2" checked></label><span>2. 졸업생 진로현황</span></span>
+    <h2>다산고는 진학률 89.7%, 특히 4년제 진학 비중이 큽니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>구분</th><th>졸업자</th><th>전문대</th><th>4년제 대학</th><th>진학자 계</th><th>취업자</th><th>기타</th></tr>
+        <tr><td><b>남</b></td><td>97</td><td>6</td><td>85</td><td>91</td><td>2</td><td>4</td></tr>
+        <tr><td><b>여</b></td><td>88</td><td>17</td><td>58</td><td>75</td><td>4</td><td>9</td></tr>
+        <tr><td><b>합계</b></td><td>185</td><td>23</td><td>143</td><td>166</td><td>6</td><td>13</td></tr>
+        <tr><td><b>비율</b></td><td>100%</td><td>12.4%</td><td>77.3%</td><td>89.7%</td><td>3.2%</td><td>7%</td></tr>
+      </table>
+    </div>
+    <div class="notice green" style="margin-top:14px">
+      다산고 상담에서는 “진학 중심 학교”라는 표현이 가능합니다. 다만 4년제 진학 비율이 높다는 것은 그만큼 <strong>내신·수행평가·세특·진로활동 관리</strong>가 중요하다는 뜻이므로, 단순히 학교에 입학하는 것보다 입학 후 상위권 유지 전략을 함께 제시해야 합니다.
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec3" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec3" checked></label><span>3. 계열 구조와 상담 포인트</span></span>
+    <h2>다산고는 일반학과와 보건·의료·콘텐츠 계열을 나누어 설명해야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>계열/학과</th><th>상담 포인트</th><th>YBM ECC 연결</th></tr>
+        <tr><td><b>일반학과</b></td><td>4년제 진학, 내신, 모의고사, 수능최저, 탐구활동 관리</td><td>영어 내신 + 수능형 독해 + 수행평가 글쓰기</td></tr>
+        <tr><td><b>보건간호과</b></td><td>간호의 기초, 인체구조와 기능, 보건간호 등 전공 교과와 실습형 평가</td><td>의료·보건 영어자료, 탐구보고서, 발표문 연결</td></tr>
+        <tr><td><b>의료정보과</b></td><td>의료정보·정보통신·방송·프로그래밍 등 디지털/의료 융합</td><td>AI·정보·의료 데이터 관련 영어자료 활용</td></tr>
+        <tr><td><b>스마트콘텐츠과</b></td><td>콘텐츠, 프로그래밍, 사물인터넷, 인공지능 기초 연결</td><td>영상·AI·콘텐츠 제작 주제 영어 수행평가로 확장</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec4" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec4" checked></label><span>4. 2025학년도 1학년 핵심 성취도 분석</span></span>
+    <h2>1학년은 영어·수학·통합과학에서 계열별 위험도가 갈립니다</h2>
+    <div class="notice red">
+      2025학년도 1학년 1학기 자료 기준, 보건간호과와 스마트콘텐츠과는 공통영어1과 공통수학1에서 E 비율이 높게 나타납니다. 다산고가 진학률이 높은 학교라고 해도, 입학 후 기초과목이 무너지면 상위권 유지가 어렵습니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>과목/계열</th><th>평균</th><th>E 비율</th><th>상담 해석</th></tr>
+        <tr><td><b>일반학과 공통영어1</b></td><td>68.9</td><td>28.7%</td><td>일반학과도 영어 기초가 약하면 하위권으로 밀릴 수 있음</td></tr>
+        <tr><td><b>보건간호과 공통영어1</b></td><td>65.1</td><td>40.0%</td><td>보건계열 희망 학생도 영어 문장력·어휘 관리 필요</td></tr>
+        <tr><td><b>스마트콘텐츠과 공통영어1</b></td><td>58.0</td><td>65.9%</td><td>콘텐츠/AI 관심 학생도 영어 기초가 약하면 내신 위험</td></tr>
+        <tr><td><b>전체 공통수학1</b></td><td>63.3</td><td>40.6%</td><td>다산고에서도 수학은 고1 상위권 유지의 핵심 변수</td></tr>
+        <tr><td><b>보건간호과 통합과학1</b></td><td>64.3</td><td>37.8%</td><td>보건·의료계열 진학 희망자는 과학 기초도 필수</td></tr>
+        <tr><td><b>스마트콘텐츠과 통합과학1</b></td><td>65.4</td><td>38.6%</td><td>AI/콘텐츠 계열도 과학·정보 융합 기초가 필요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec5" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec5" checked></label><span>5. 2·3학년 진학형 과목 위험도</span></span>
+    <h2>다산고는 고2·고3에서 영어·수학·탐구 과목 격차가 커집니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학년</th><th>과목</th><th>자료 포인트</th><th>상담 해석</th></tr>
+        <tr><td><b>2학년</b></td><td>수학Ⅰ</td><td>전체 평균 58.2, E 61.1%</td><td>고2 수학은 진학형 학생의 큰 분기점</td></tr>
+        <tr><td><b>2학년</b></td><td>영어Ⅰ</td><td>전체 평균 68.1, E 38.9%</td><td>영어는 상위권과 하위권이 나뉘는 과목</td></tr>
+        <tr><td><b>2학년</b></td><td>물리학Ⅰ/화학Ⅰ/생명과학Ⅰ</td><td>E 비율 39~47% 구간</td><td>보건·과학 계열 희망자는 과탐 기초 관리 필요</td></tr>
+        <tr><td><b>3학년</b></td><td>영어 독해와 작문</td><td>평균 53.6, E 69.3%</td><td>고3 영어 독해는 진학 상담에서 반드시 확인</td></tr>
+        <tr><td><b>3학년</b></td><td>확률과 통계</td><td>평균 60.0, E 50.5%</td><td>인문·보건계열도 수학 방어가 필요</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec6" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec6" checked></label><span>6. 실제 공통영어1 시험지 분석</span></span>
+    <h2>다산고 영어는 교과서 + 3월 모의고사 기반의 고등 독해형 구조입니다</h2>
+    <div class="notice blue">
+      제공된 2026학년도 1학년 1학기 공통영어1 시험지는 25문항, 선택형 100점 구조입니다. 시험 범위는 동아(이병민) 교과서와 2026년 3월 고1 전국연합학력평가가 함께 들어가며, 문항은 본문 빈칸, 흐름과 무관한 문장, 어법, 문장 삽입, 어휘, 요약문, 글의 요지 등으로 구성됩니다.
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>영역</th><th>문항 예시</th><th>YBM ECC 관리 포인트</th></tr>
+        <tr><td><b>교과서 본문</b></td><td>1, 10, 17, 19, 21, 22, 23번 등</td><td>본문 암기보다 빈칸·어휘·문장삽입 형태로 재구성 훈련</td></tr>
+        <tr><td><b>3월 모의고사</b></td><td>22~24, 29~40번 연계 문항</td><td>고1부터 모의고사 지문 구조와 선택지 근거 표시</td></tr>
+        <tr><td><b>어법</b></td><td>분사, to부정사, 관계사, 관계부사, 틀린 문장 찾기</td><td>중등문법을 고등 지문 안에서 적용하는 훈련</td></tr>
+        <tr><td><b>고난도 독해</b></td><td>요약문, 글의 순서, 문장 삽입, 함축 의미</td><td>수능형 독해의 기본기를 고1 내신에서 바로 적용</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec7" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec7" checked></label><span>7. 수행평가·탐구보고서·세특 연결</span></span>
+    <h2>다산고는 진학률이 높은 만큼 기록 관리가 중요합니다</h2>
+    <div class="grid3">
+      <div class="kpi"><div class="big">보건</div><div class="small">간호의 기초·인체구조와 기능·공중보건</div></div>
+      <div class="kpi"><div class="big">정보</div><div class="small">프로그래밍·정보통신·정보처리와 관리</div></div>
+      <div class="kpi"><div class="big">영어</div><div class="small">의료·AI·콘텐츠 영어자료 기반 탐구보고서</div></div>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <tr><th>학생 관심</th><th>탐구보고서 방향</th><th>영어 연결</th></tr>
+        <tr><td><b>간호/보건</b></td><td>감염병, 노인간호, 응급처치, 의료 불평등, 건강정보 이해력</td><td>WHO, CDC, 의료 기사, TED 자료 요약</td></tr>
+        <tr><td><b>의료정보</b></td><td>AI 진단, 병원 데이터, 개인정보, 의료정보 시스템</td><td>AI healthcare article, data privacy 자료 활용</td></tr>
+        <tr><td><b>스마트콘텐츠</b></td><td>영상 알고리즘, 콘텐츠 추천, 디지털 미디어 윤리</td><td>유튜브·AI·media literacy 영어 자료 활용</td></tr>
+        <tr><td><b>일반학과</b></td><td>희망 전공별 사회문제·과학·문학·경제 이슈 탐구</td><td>영문 기사 기반 요약문·발표문 작성</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec pageBreak" id="sec8" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec8" checked></label><span>8. 학년별 상담 포인트</span></span>
+    <h2>중3·고1·고2·고3에게 필요한 말이 다릅니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>대상</th><th>상담 핵심</th><th>원장님 설명 문장</th></tr>
+        <tr><td><b>중3</b></td><td>다산고 진학 가능성 + 고1 영어/수학 방어</td><td>“다산고는 진학률이 높은 만큼 입학 후 첫 학기 성취도 관리가 중요합니다.”</td></tr>
+        <tr><td><b>고1</b></td><td>공통영어1·공통수학1·통합과학1 기초 확립</td><td>“고1 1학기 영어와 수학이 흔들리면 이후 선택과목과 진로 기록까지 영향을 줍니다.”</td></tr>
+        <tr><td><b>고2</b></td><td>영어Ⅰ·수학Ⅰ·과탐/사탐 분기 관리</td><td>“고2부터는 대학 진학 방향과 과목별 성취도가 직접 연결됩니다.”</td></tr>
+        <tr><td><b>고3</b></td><td>영어독해와작문·확통·탐구 과목 방어</td><td>“고3은 내신 마무리와 수능최저 가능성을 동시에 봐야 합니다.”</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec9" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec9" checked></label><span>9. YBM ECC 이천 다산고 포지셔닝</span></span>
+    <h2>다산고 학생은 영어 내신 + 진로형 기록을 함께 관리해야 합니다</h2>
+    <div class="tableWrap">
+      <table>
+        <tr><th>다산고 핵심 포인트</th><th>YBM ECC 대응</th><th>학부모 메시지</th></tr>
+        <tr><td>4년제 진학 비율이 높음</td><td>내신·수능형 독해·수행평가 글쓰기 동시 관리</td><td>“입학 후 성적과 기록이 대학 방향을 결정합니다.”</td></tr>
+        <tr><td>보건·의료·콘텐츠 계열이 뚜렷함</td><td>희망계열별 영어 자료와 탐구보고서 연결</td><td>“영어는 내신 과목이자 세특 소재를 만드는 도구입니다.”</td></tr>
+        <tr><td>공통영어1 시험이 고등 독해형</td><td>모의고사 지문, 어법, 문장삽입, 요약문 훈련</td><td>“중등식 암기만으로는 고1 내신을 버티기 어렵습니다.”</td></tr>
+        <tr><td>수학·과학 E 비율 위험</td><td>영어 상담과 함께 과목별 위험도 안내</td><td>“영어학원이지만 고교 전체 과목 구조를 보고 전략을 잡습니다.”</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card printSec" id="sec10" data-print="on">
+    <span class="sectionLabel"><label class="inlineCheck noPrint"><input type="checkbox" class="printToggle" data-target="sec10" checked></label><span>10. 학부모 상담용 마무리 코멘트</span></span>
+    <h2>보고서 마지막에 넣을 마무리 문장</h2>
+    <div class="commentEditTools noPrint">
+      <div class="commentEditTitle">아래 문장을 직접 고치면 프린트용 코멘트에 바로 반영됩니다.</div>
+      <textarea id="closingEditor" oninput="syncClosingComment()">다산고 상담은 단순히 “우리 아이가 다산고에 갈 수 있느냐”에서 끝나면 안 됩니다. 제공된 졸업생 진로현황을 보면 다산고는 전체 졸업자 185명 중 166명이 진학하여 진학률이 89.7%이고, 특히 4년제 대학 진학 비율이 77.3%로 높게 나타납니다. 따라서 다산고는 입학 후 내신과 수행평가, 세특 기록을 어떻게 관리하느냐가 매우 중요한 학교입니다. 동시에 교과별 학업성취 자료를 보면 보건간호과와 스마트콘텐츠과 등 계열별로 영어·수학·통합과학의 성취도 분포가 다르게 나타나며, 일부 과목에서는 E 비율이 높아 입학 전 기초 관리가 반드시 필요합니다. 실제 공통영어1 시험지도 교과서 본문 암기만으로 해결되는 구조가 아니라 3월 모의고사 지문, 어법, 문장삽입, 요약문, 어휘, 글의 요지 등 고등 독해형 문항이 함께 출제됩니다. YBM ECC 이천은 다산고 학생을 대상으로 영어 내신을 관리하는 데서 그치지 않고, 보건·의료·콘텐츠·정보 계열에 맞는 영어 자료 활용, 발표문, 탐구보고서, 자기평가서 문장까지 연결하여 학생의 내신과 학교생활 기록이 함께 살아나도록 관리하겠습니다.</textarea>
+      <div class="commentButtons">
+        <button onclick="restoreClosingComment()">기본 멘트 복원</button>
+        <button onclick="copyClosingComment()">코멘트 복사</button>
+      </div>
+    </div>
+    <div class="copyBox printComment" id="closingComment"></div>
+  </section>
+
+  <section class="card">
+    <span class="sectionLabel">자료 기준</span>
+    <p class="small">
+      본 자료는 사용자가 제공한 다산고 졸업생 진로현황, 2024·2025 교과별 학업성취 사항, 2026학년도 1학년 1학기 공통영어1 시험지 및 문항 분석 자료를 바탕으로 상담용으로 재구성한 것입니다. 실제 시험범위, 평가비율, 수행평가명, 학교 프로그램은 학년도에 따라 달라질 수 있으므로 최종 상담 전 학교 공지와 당해연도 자료를 다시 확인해야 합니다.
+    </p>
+  </section>
+</div>
+
+<script>
+const DEFAULT_CLOSING = document.getElementById('closingEditor') ? document.getElementById('closingEditor').value : '';
+function syncClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  const box = document.getElementById('closingComment');
+  if(editor && box) box.innerText = editor.value;
+}
+function restoreClosingComment(){
+  const editor = document.getElementById('closingEditor');
+  if(editor){ editor.value = DEFAULT_CLOSING; syncClosingComment(); }
+}
+function copyClosingComment(){
+  const text = document.getElementById('closingEditor')?.value || '';
+  navigator.clipboard.writeText(text).then(()=>alert('마무리 코멘트를 복사했습니다.')).catch(()=>alert('복사가 안 되면 직접 드래그해서 복사해주세요.'));
+}
+function initToggles(){
+  document.querySelectorAll('.printToggle').forEach(chk=>{
+    chk.onchange = function(){
+      const sec = document.getElementById(chk.dataset.target);
+      if(sec) sec.classList.toggle('printExcluded', !chk.checked);
+    };
+  });
+  syncClosingComment();
+}
+document.addEventListener('DOMContentLoaded', initToggles);
+</script>
+</body>
+</html>
